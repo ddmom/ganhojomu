@@ -1,0 +1,185 @@
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), main = $('#main');
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+// 별표와 [불명확] 표시를 꾸며 줍니다.
+const rich = s => esc(s)
+  .replace(/★+/g, m => `<span class="star" title="강사가 별표한 곳">${m}</span>`)
+  .replace(/\[[^\]]*(?:불명확|불확실)[^\]]*\]/g, m => `<span class="unc" title="녹음에서 확실히 들리지 않은 부분">${m.slice(1, -1)}</span>`);
+
+const SUBJ = ['아동간호', '보건간호', '노인간호', '모성간호'];
+const DAYS = [['2026-12-22', '화'], ['2026-12-23', '수'], ['2026-12-28', '월'], ['2026-12-29', '화']];
+const SHORT = { '01': '영아기~학령전기', '02': '학령기~중년기', '03': '노년기·성장 원리', '04': '정의·보건사업', '05': 'HP2030·보건교육', '06': '보건교육 계획',
+  '07': '심리·물리 환경', '08': '낙상·화재·물품', '09': '입원·전동·퇴원', '10': '간호기록·활력징후', '11': '기질·프로이트', '12': '에릭슨·피아제', '13': '가족발달·신생아',
+  '14': '노인 특성·원칙', '15': '감각·피부 간호', '16': '배란·수정·착상', '17': '태아의 발달', '18': '임신 중 변화', '19': '황달·광선요법', '20': '신생아 활력징후', '21': '신생아 간호' };
+const byId = Object.fromEntries(NOTES.map(n => [n.id, n]));
+const qs = n => n.quiz ? QUIZ.slice(n.quiz[0] - 1, n.quiz[1]) : [];
+const noteOf = q => NOTES.find(n => n.quiz && q.n >= n.quiz[0] && q.n <= n.quiz[1]);
+const day = d => `${+d.slice(5, 7)}월 ${+d.slice(8)}일`;
+
+// 풀이 기록: { 문항번호: 고른 보기 }, 오답: 다시 맞히면 빠집니다. 이 브라우저에만 저장됩니다.
+const KEY = 'ganhojomu.v1';
+let st = { ans: {}, wrong: [] };
+try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && v.ans && Array.isArray(v.wrong)) st = v; } catch { /* 저장소를 쓸 수 없는 환경 */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* 저장 없이 계속 */ } };
+const stat = list => { const d = list.filter(q => st.ans[q.n]); return { all: list.length, done: d.length, ok: d.filter(q => st.ans[q.n] === q.a).length }; };
+
+/* ---------- 시간표 ---------- */
+function home() {
+  const cells = [];
+  for (let p = 1; p <= 8; p++) {
+    cells.push(`<div class="p" aria-hidden="true">${p}</div>`);
+    for (const [d] of DAYS) {
+      const n = NOTES.find(x => x.date === d && x.period === p);
+      if (!n) { cells.push('<div class="none"></div>'); continue; }
+      const s = stat(qs(n)), full = s.all && s.done === s.all;
+      cells.push(`<a class="cell ${n.subject}${full ? ' full' : ''}" href="#/note/${n.id}" aria-label="${day(d)} ${p}교시 ${n.subject}, ${esc(n.title)}"><b>${esc(SHORT[n.id]).replace(/[·~]/g, '$&<wbr>')}</b><small><span>${n.subject}</span><span>${s.all ? (s.done ? `${s.done}/${s.all}` : `${s.all}문항`) : '노트'}</span></small></a>`);
+    }
+  }
+  const t = stat(QUIZ);
+  main.innerHTML = `<div class="hero"><div><h1>간호조무사 필기노트와 문제</h1><p>칸을 누르면 그 교시 노트가 열립니다. ${t.done ? `164문항 중 ${t.done}문항을 풀었어요.` : '노트를 읽고 바로 문제를 풀어 보세요.'}</p></div>
+    <div class="row"><a class="btn pri" href="#/quiz/${t.done && t.done < 164 ? 'rest' : 'all'}">${t.done && t.done < 164 ? '안 푼 문제 이어 풀기' : '164문항 풀기'}</a><a class="btn" href="#/quiz/random">무작위 20문항</a></div></div>
+    <div class="tt"><div></div>${DAYS.map(([d, w]) => `<div class="d">${+d.slice(5, 7)}.${d.slice(8)}<span>${w}</span></div>`).join('')}${cells.join('')}</div>
+    <div class="subs">${SUBJ.map(s => { const x = stat(NOTES.filter(n => n.subject === s).flatMap(qs)); return `<div class="${s}"><h2>${s}</h2><div class="bar"><i style="width:${100 * x.done / x.all}%"></i></div><p class="small mute">${x.all}문항 중 ${x.done}문항 풀이${x.done ? `, 정답 ${x.ok}` : ''}</p><a href="#/quiz/${s}">${s} 풀기</a></div>`; }).join('')}</div>
+    <div class="foot">2026년 12월 22일~29일 수업 노트를 정리한 개인 학습 자료입니다. 시험 전에는 교재와 함께 확인하세요. 풀이 기록은 이 브라우저에만 저장됩니다.${t.done ? '<br><button id="reset">풀이 기록 모두 지우기</button>' : ''}</div>`;
+  const r = $('#reset');
+  if (r) r.onclick = () => { if (confirm('풀이 기록과 오답노트를 모두 지울까요?')) { st = { ans: {}, wrong: [] }; save(); home(); } };
+}
+
+/* ---------- 노트 ---------- */
+// " / " 로 나뉜 긴 카드는 목록으로. 괄호 안의 빗금은 나누지 않습니다.
+function parts(s) {
+  const p = s.split(' / '), bal = x => (x.match(/\(/g) || []).length === (x.match(/\)/g) || []).length;
+  return p.length > 1 && p.every(bal) ? p : [s];
+}
+const tag = s => { const m = s.match(/^(.+?) (\([^()]+\))( ★+)?$/); return m ? `${rich(m[1] + (m[3] || ''))} <span>${rich(m[2])}</span>` : rich(s); };
+const lead = s => { const i = s.indexOf(': '); return i > 0 && i < 26 ? `<b>${rich(s.slice(0, i))}</b> ${rich(s.slice(i + 2))}` : `<b>${rich(s)}</b>`; };
+const R = {
+  li: b => `<ul class="li">${b.map(x => `<li>${rich(x)}</li>`).join('')}</ul>`,
+  warn: b => `<ul class="warn">${b.map(x => `<li>${rich(x)}</li>`).join('')}</ul>`,
+  quote: b => b.map(x => `<blockquote><small>교재 문장</small>${rich(x)}</blockquote>`).join(''),
+  memo: b => b.map(x => `<p class="memo">${rich(x)}</p>`).join(''),
+  card: b => `<dl class="cards${b.some(x => x[1].length > 95) ? ' wide' : ''}${b.length === 4 ? ' four' : ''}">${b.map(([t, v]) => { const p = parts(v); return `<div><dt>${tag(t)}</dt><dd>${p.length > 1 ? `<ul>${p.map(x => `<li>${rich(x)}</li>`).join('')}</ul>` : rich(v)}</dd></div>`; }).join('')}</dl>`,
+  flow: b => b.map(f => `<ol class="flow${f.every(x => x.length < 16) ? ' short' : ''}">${f.map(x => `<li>${lead(x)}</li>`).join('')}</ol>`).join(''),
+  qa: b => `<div>${b.map(([q, a]) => `<details><summary>${rich(q)}</summary><p>${rich(a)}</p></details>`).join('')}</div>`,
+  table: ([h, ...rows]) => {
+    const ox = h[1] === 'O/X', cell = (c, i) => ox && i === 1 ? `<span class="ox${c === 'X' ? ' x' : ''}">${esc(c)}</span>` : rich(c);
+    return `<table class="${h.length > 2 ? 'multi' : 'two'}${ox ? ' oxt' : ''}"><thead><tr>${h.map(x => `<th scope="col">${rich(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(h[i])}">${cell(c, i)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+};
+function note(id, view, sec) {
+  const n = byId[id]; if (!n) return home();
+  const i = NOTES.indexOf(n), prev = NOTES[i - 1], next = NOTES[i + 1], q = qs(n), orig = view === 'original';
+  const nums = Array.from({ length: n.pages[1] - n.pages[0] + 1 }, (_, k) => n.pages[0] + k);
+  const quizBtn = q.length ? `<a class="btn pri in" href="#/quiz/${id}">이 교시 ${q.length}문항 풀기</a>` : '<span class="mute small">이 교시는 퀴즈 문항이 없습니다.</span>';
+  main.innerHTML = `<article class="note ${n.subject}"><header class="nh"><p class="k">${n.subject} ${n.period}교시, ${day(n.date)}</p><h1>${esc(n.title)}</h1>
+      <div class="row"><div class="seg" role="group" aria-label="보기 방식"><button data-v="" aria-pressed="${!orig}">읽기</button><button data-v="original" aria-pressed="${orig}">원본 노트</button></div></div>
+      ${orig ? '' : `<div class="core"><b>이 시간 한 줄 핵심</b>${rich(n.core)}</div>`}</header>
+    ${orig ? `<div class="pages">${nums.map(p => `<figure><a href="assets/pages/${String(p).padStart(2, '0')}.webp" target="_blank" rel="noopener"><img loading="lazy" width="1240" height="1754" src="assets/pages/${String(p).padStart(2, '0')}.webp" alt="필기노트 합본 ${p}쪽"></a><figcaption>합본 ${p}쪽. 누르면 크게 볼 수 있어요.</figcaption></figure>`).join('')}<div class="end">${quizBtn}</div></div>`
+    : `<div>${n.sections.map((s, k) => `<section class="sec" id="s${k}"><h2>${rich(s.t)}</h2>${s.sub ? `<p class="sub">${rich(s.sub)}</p>` : ''}${s.b.map(([t, b]) => R[t](b)).join('')}</section>`).join('')}
+      <section class="check" id="check"><h2>시험 직전 30초 체크</h2><dl>${n.check.map(([a, b]) => `<div><dt>${rich(a)}</dt><dd>${rich(b)}</dd></div>`).join('')}</dl></section><div class="end">${quizBtn}</div></div>`}
+    ${orig ? '' : `<nav class="toc" aria-label="이 노트의 단원"><b>단원</b>${n.sections.map((s, k) => `<a href="#/note/${id}/s${k}">${esc(s.t)}</a>`).join('')}<a href="#/note/${id}/check">시험 직전 30초 체크</a></nav>`}
+    <nav class="pn" aria-label="이전·다음 교시">${prev ? `<a href="#/note/${prev.id}"><small>이전</small>${prev.subject} ${prev.period}교시</a>` : ''}${next ? `<a href="#/note/${next.id}"><small>다음</small>${next.subject} ${next.period}교시</a>` : ''}</nav></article>`;
+  main.querySelectorAll('.seg button').forEach(b => b.onclick = () => { location.hash = `#/note/${id}${b.dataset.v ? '/' + b.dataset.v : ''}`; });
+  if (sec) { const el = document.getElementById(sec); if (el) el.scrollIntoView(); }
+}
+
+/* ---------- 문제 ---------- */
+function pick() {
+  main.innerHTML = `<h1>어떤 문제를 풀까요?</h1><div class="row" style="margin-top:20px"><a class="btn pri" href="#/quiz/all">164문항 전체</a><a class="btn" href="#/quiz/random">무작위 20문항</a><a class="btn" href="#/quiz/rest">안 푼 문제만</a></div>
+    <div class="pick">${SUBJ.map(s => { const ns = NOTES.filter(n => n.subject === s && n.quiz); return `<section class="${s}"><h2>${s}</h2>${ns.map(n => { const x = stat(qs(n)); return `<a class="unit" href="#/quiz/${n.id}"><b>${esc(n.title)}</b><span>${x.done ? `${x.ok}/${x.all} 정답` : `${x.all}문항`}</span></a>`; }).join('')}<a class="unit" href="#/quiz/${s}"><b>${s} 전체</b><span>${ns.flatMap(qs).length}문항</span></a></section>`; }).join('')}</div>`;
+}
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let run = null;
+function start(k) {
+  let list, name;
+  if (k === 'all') [list, name] = [QUIZ, '전체 문제'];
+  else if (k === 'random') [list, name] = [shuffle(QUIZ).slice(0, 20), '무작위 20문항'];
+  else if (k === 'rest') [list, name] = [QUIZ.filter(q => !st.ans[q.n]), '안 푼 문제'];
+  else if (k === 'wrong') [list, name] = [QUIZ.filter(q => st.wrong.includes(q.n)), '오답 다시 풀기'];
+  else if (SUBJ.includes(k)) [list, name] = [NOTES.filter(n => n.subject === k).flatMap(qs), k];
+  else if (byId[k] && byId[k].quiz) [list, name] = [qs(byId[k]), `${byId[k].subject} ${byId[k].period}교시`];
+  else return pick();
+  if (!list.length) { main.innerHTML = `<div class="empty"><h1>${k === 'wrong' ? '틀린 문제가 없어요' : '모든 문제를 풀었어요'}</h1><p>다른 범위를 골라 다시 풀어 볼 수 있습니다.</p><a class="btn pri" href="#/quiz">문제 고르기</a></div>`; return; }
+  run = { key: k, name, list, i: 0, got: {} }; ask();
+}
+function ask(focus) {
+  const q = run.list[run.i], n = noteOf(q), c = run.got[q.n], last = run.i === run.list.length - 1;
+  main.innerHTML = `<div class="qz ${n.subject}"><div class="qtop"><span>${run.name}</span><span>${run.i + 1} / ${run.list.length}</span></div><div class="prog"><i style="width:${100 * (run.i + (c ? 1 : 0)) / run.list.length}%"></i></div>
+    <h1 class="q" tabindex="-1"><small>${q.n}번, ${n.subject} ${n.period}교시</small>${esc(q.q)}</h1>
+    <div class="opts">${q.o.map((o, k) => { const v = k + 1, cl = c ? (v === q.a ? 'r' : v === c ? 'w' : '') : ''; return `<button data-c="${v}" class="${cl}"${c ? ' disabled' : ''}><i>${v}</i><span>${esc(o)}</span>${cl ? `<em>${cl === 'r' ? '정답' : '내 답'}</em>` : ''}</button>`; }).join('')}</div>
+    <div aria-live="polite">${c ? `<div class="exp"><b class="${c === q.a ? 'o' : 'x'}">${c === q.a ? '맞았어요' : `틀렸어요. 정답은 ${q.a}번입니다.`}</b>${rich(q.e)}<br><a href="#/note/${n.id}">${n.subject} ${n.period}교시 노트 보기</a></div>` : ''}</div>
+    <div class="row qnav">${run.i ? '<button class="btn" id="pv">이전</button>' : ''}<button class="btn ${c ? 'pri in' : ''}" id="nx">${last ? '결과 보기' : c ? '다음 문제' : '건너뛰기'}</button></div></div>`;
+  main.querySelectorAll('.opts button').forEach(b => b.onclick = () => choose(+b.dataset.c));
+  $('#nx').onclick = go; if (run.i) $('#pv').onclick = () => { run.i--; ask(true); };
+  if (c) $('#nx').focus({ preventScroll: true }); else if (focus) { scrollTo(0, 0); $('.q').focus({ preventScroll: true }); }
+}
+function choose(c) {
+  const q = run.list[run.i]; if (run.got[q.n]) return;
+  run.got[q.n] = c; st.ans[q.n] = c; st.wrong = st.wrong.filter(x => x !== q.n); if (c !== q.a) st.wrong.push(q.n);
+  save(); ask();
+}
+function go() { if (run.i < run.list.length - 1) { run.i++; ask(true); } else result(); }
+const wrongItem = (q, c) => { const n = noteOf(q); return `<div class="wrong ${n.subject}"><h2 class="q"><small>${q.n}번, ${n.subject} ${n.period}교시</small>${esc(q.q)}</h2>${c && c !== q.a ? `<p class="y">내 답 ${c}번. ${esc(q.o[c - 1])}</p>` : ''}<p class="a">정답 ${q.a}번. ${esc(q.o[q.a - 1])}</p><p>${rich(q.e)}</p></div>`; };
+function result() {
+  const done = run.list.filter(q => run.got[q.n]), bad = done.filter(q => run.got[q.n] !== q.a), ok = done.length - bad.length, r = run, skip = r.list.length - done.length;
+  run = null;
+  main.innerHTML = `<div class="qz"><p class="mute">${r.name} 결과</p><p class="score">${ok}<span class="mute" style="font-size:.45em;letter-spacing:0"> / ${r.list.length}</span></p><p>${bad.length ? `${bad.length}문항을 틀렸어요. 오답노트에 담아 두었습니다.` : done.length ? '푼 문제를 모두 맞혔어요.' : '푼 문제가 없습니다.'}${skip ? ` 건너뛴 문제는 ${skip}개입니다.` : ''}</p>
+    <div class="row" style="margin:22px 0 34px">${bad.length ? '<a class="btn pri" href="#/quiz/wrong">오답 다시 풀기</a>' : ''}<button class="btn" id="again">같은 범위 다시</button><a class="btn" href="#/quiz">다른 문제</a></div>${bad.map(q => wrongItem(q, r.got[q.n])).join('')}</div>`;
+  $('#again').onclick = () => { start(r.key); scrollTo(0, 0); }; scrollTo(0, 0);
+}
+function review() {
+  const l = QUIZ.filter(q => st.wrong.includes(q.n));
+  main.innerHTML = l.length ? `<div class="qz"><h1>오답노트 ${l.length}문항</h1><p class="mute" style="margin:8px 0 20px">다시 풀어 맞히면 여기에서 빠집니다.</p><a class="btn pri" href="#/quiz/wrong">오답 다시 풀기</a><div style="margin-top:30px">${l.map(q => wrongItem(q, st.ans[q.n])).join('')}</div></div>`
+    : '<div class="empty"><h1>오답노트가 비어 있어요</h1><p>문제를 풀다 틀리면 해설과 함께 여기에 모입니다.</p><a class="btn pri" href="#/quiz">문제 풀기</a></div>';
+}
+
+/* ---------- 검색 ---------- */
+const flat = x => Array.isArray(x) ? x.map(flat).join(' · ') : x;
+const INDEX = [
+  ...NOTES.flatMap(n => [{ s: n.subject, h: `#/note/${n.id}`, k: `${n.subject} ${n.period}교시 노트`, t: n.title, x: n.core },
+    ...n.sections.map((s, i) => ({ s: n.subject, h: `#/note/${n.id}/s${i}`, k: `${n.subject} ${n.period}교시 노트`, t: s.t, x: [s.sub, ...s.b.map(b => flat(b[1]))].filter(Boolean).join(' · ') }))]),
+  ...QUIZ.map(q => { const n = noteOf(q); return { s: n.subject, h: `#/q/${q.n}`, k: `${n.subject} ${q.n}번 문제`, t: q.q, x: `${q.o.join(' · ')} · ${q.e}` }; })
+].map(e => ({ ...e, l: (e.t + ' ' + e.x).toLowerCase() }));
+function hl(s, ws) { const re = new RegExp(`(${ws.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi'); return s.split(re).map((p, i) => i % 2 ? `<mark>${esc(p)}</mark>` : esc(p)).join(''); }
+let lastQ = '';
+function search() {
+  main.innerHTML = `<div class="qz"><h1>노트와 문제 검색</h1><label class="sf"><input id="sq" type="search" placeholder="예: 황달, 보존 개념, 채드윅" aria-label="검색어" autocomplete="off"></label><div id="hits" aria-live="polite"></div></div>`;
+  const box = $('#sq'), out = $('#hits');
+  const show = () => {
+    lastQ = box.value; const ws = lastQ.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!ws.length) { out.innerHTML = '<p class="mute">노트 21교시와 164문항에서 찾습니다.</p>'; return; }
+    const hit = INDEX.filter(e => ws.every(w => e.l.includes(w))).sort((a, b) => ws.some(w => b.t.toLowerCase().includes(w)) - ws.some(w => a.t.toLowerCase().includes(w)));
+    out.innerHTML = `<p class="mute">${hit.length ? `${hit.length}건${hit.length > 60 ? ', 앞의 60건만 보여 드려요' : ''}` : '찾는 내용이 없습니다. 더 짧은 낱말로 찾아보세요.'}</p>` + hit.slice(0, 60).map(e => {
+      const at = Math.max(0, ...ws.map(w => e.x.toLowerCase().indexOf(w))), a = Math.max(0, at - 36);
+      return `<a class="hit ${e.s}" href="${e.h}"><small>${e.k}</small><b>${hl(e.t, ws)}</b><br><span class="mute small">${a ? '…' : ''}${hl(e.x.slice(a, a + 130), ws)}${e.x.length > a + 130 ? '…' : ''}</span></a>`;
+    }).join('');
+  };
+  box.value = lastQ; box.oninput = show; show(); box.focus({ preventScroll: true });
+}
+
+/* ---------- 이동 ---------- */
+let cur = '';
+function route() {
+  const [, a = '', b = '', c = ''] = decodeURIComponent(location.hash).split('/');
+  const page = [a, b, c === 'original'].join('/'), same = page === cur && a === 'note'; cur = page; run = null;
+  if (same) { const el = c && document.getElementById(c); if (el) el.scrollIntoView(); else scrollTo(0, 0); return; }
+  if (!/^(s\d+|check)$/.test(c)) scrollTo(0, 0);
+  let nav = 'home', title = '';
+  if (a === 'note') { note(b, c, /^(s\d+|check)$/.test(c) && c); title = byId[b] ? `${byId[b].subject} ${byId[b].period}교시` : ''; }
+  else if (a === 'quiz') { nav = 'quiz'; title = '문제 풀기'; b ? start(b) : pick(); }
+  else if (a === 'q' && QUIZ[b - 1]) { nav = 'quiz'; title = `${+b}번 문제`; run = { key: noteOf(QUIZ[b - 1]).id, name: `${+b}번 문제`, list: [QUIZ[b - 1]], i: 0, got: {} }; ask(); }
+  else if (a === 'review') { nav = 'review'; title = '오답노트'; review(); }
+  else if (a === 'search') { nav = 'search'; title = '검색'; search(); }
+  else home();
+  document.title = (title ? title + ' | ' : '') + '간호조무사 필기노트·퀴즈';
+  document.querySelectorAll('[data-nav]').forEach(x => x.dataset.nav === nav ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
+}
+addEventListener('hashchange', route);
+addEventListener('keydown', e => {
+  if (!run || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if (/^[1-4]$/.test(e.key)) choose(+e.key);
+  else if (e.key === 'ArrowRight') go();
+  else if (e.key === 'ArrowLeft' && run.i) { run.i--; ask(true); }
+});
+$('.skip').onclick = e => { e.preventDefault(); main.focus(); };
+route();
