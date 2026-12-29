@@ -51,31 +51,36 @@ function home() {
 }
 
 /* ---------- 만화 ---------- */
+// 용어 → 한글 독음. 괄호로 덧붙인 다른 읽기는 뺍니다.
+const READ = Object.fromEntries(TERMS.map(t => [t[0], t[1].replace(/ \(.*\)$/, '')]));
+const withRead = s => s.replace(/[A-Za-z][A-Za-z0-9/-]*/g, w => READ[w] ? `${w}(${READ[w]})` : w);
+const RE_TERM = new RegExp(`(?<![A-Za-z0-9/])(?:${Object.keys(READ).filter(t => /^[A-Za-z]/.test(t)).sort((a, b) => b.length - a.length).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![A-Za-z0-9/])`, 'g');
+const readLine = q => { const l = [...new Set([q.q, ...q.o, q.e].join(' ').match(RE_TERM) || [])]; return q.ep && l.length ? `<p class="say"><b>읽는 법</b>${l.map(t => `<span>${esc(t)} <i>${esc(READ[t])}</i></span>`).join('')}</p>` : ''; };
 const pad = n => String(n).padStart(2, '0');
 const readBtn = () => `<a class="btn pri in" href="#/comic/${st.ep || 1}">${st.ep ? `${st.ep}화 이어 보기` : '1화부터 보기'}</a>`;
 function band() {
-  return `<section class="band 만화"><img src="assets/comic/cover.webp" width="919" height="1599" alt="만화 ‘병원말 통역 좀요’ 표지" loading="lazy"><div><h2>만화로 배우는 의학용어 80화</h2><p>NPO, BST, ABR처럼 병원에서 매일 듣는 말을 만화로 익히고 바로 문제를 풀어 보세요.</p><div class="row">${readBtn()}<a class="btn" href="#/comic">80화 모두 보기</a></div></div></section>`;
+  return `<section class="band 만화"><img src="assets/comic/cover.webp" width="919" height="1599" alt="만화 ‘병원말 통역 좀요’ 표지" loading="lazy"><div><h2>만화로 배우는 의학용어 ${COMICS.length}화</h2><p>NPO, BST, ABR처럼 병원에서 매일 듣는 말을 만화로 익히고 바로 문제를 풀어 보세요.</p><div class="row">${readBtn()}<a class="btn" href="#/comic">${COMICS.length}화 모두 보기</a></div></div></section>`;
 }
 function comics() {
   const x = stat(CQUIZ);
-  main.innerHTML = `<div class="만화"><div class="chead"><img src="assets/comic/cover.webp" width="919" height="1599" alt="표지"><div><h1>병원말 통역 좀요</h1><p class="mute">만화로 배우는 의학용어 80화. 화마다 문제가 2개씩 있습니다.${x.done ? ` 160문항 중 ${x.done}문항을 풀었어요.` : ''}</p>
+  main.innerHTML = `<div class="만화"><div class="chead"><img src="assets/comic/cover.webp" width="919" height="1599" alt="표지"><div><h1>병원말 통역 좀요</h1><p class="mute">만화로 배우는 의학용어 ${COMICS.length}화. 화마다 문제가 2개씩 있습니다.${x.done ? ` ${CQUIZ.length}문항 중 ${x.done}문항을 풀었어요.` : ''}</p>
     <div class="row">${readBtn()}<a class="btn" href="#/quiz/comic20">무작위 20문항</a><a class="btn" href="#/comic/terms">용어 사전</a></div></div></div>
-    ${PARTS.map(([t, d], i) => `<section class="part"><div class="ph"><div><h2>${i + 1}부. ${t}</h2><p class="mute">${d}</p></div><a href="#/quiz/p${i + 1}">${i + 1}부 문제 풀기</a></div><div class="eps">${COMICS.filter(c => c.part === i).map(c => { const s = stat(epq(c.n)); return `<a href="#/comic/${c.n}"><img src="assets/comic/t${pad(c.n)}.webp" width="400" height="267" loading="lazy" alt=""><b>${c.n}화. ${esc(c.t)}</b><span>${esc(c.k)}</span>${s.done === s.all ? `<small>${s.ok}/${s.all} 정답</small>` : ''}</a>`; }).join('')}</div></section>`).join('')}</div>`;
+    ${PARTS.map(([t, d], i) => `<section class="part"><div class="ph"><div><h2>${i + 1}부. ${t}</h2><p class="mute">${d}</p></div><a href="#/quiz/p${i + 1}">${i + 1}부 문제 풀기</a></div><div class="eps">${COMICS.filter(c => c.part === i).map(c => { const s = stat(epq(c.n)); return `<a href="#/comic/${c.n}"><img src="assets/comic/t${pad(c.n)}.webp" width="400" height="267" loading="lazy" alt=""><b>${c.n}화. ${esc(c.t)}</b><span>${esc(withRead(c.k))}</span>${s.done === s.all ? `<small>${s.ok}/${s.all} 정답</small>` : ''}</a>`; }).join('')}</div></section>`).join('')}</div>`;
 }
-const termList = (l, link) => `<dl class="terms">${l.map(([t, m, f, e]) => `<div><dt>${esc(t)}</dt><dd>${esc(m)}${f ? `<span lang="en">${esc(f)}</span>` : ''}</dd>${link ? `<dd class="tl">${e.map(n => `<a href="#/comic/${n}">${n}화</a>`).join('')}</dd>` : ''}</div>`).join('')}</dl>`;
+const termList = (l, link) => `<dl class="terms">${l.map(([t, r, m, f, fr, e]) => `<div><dt>${esc(t)}<span>${esc(r)}</span></dt><dd>${esc(m)}${f ? `<span>${esc(f)} <i>${esc(fr)}</i></span>` : ''}</dd>${link ? `<dd class="tl">${e.map(n => `<a href="#/comic/${n}">${n}화</a>`).join('')}</dd>` : ''}</div>`).join('')}</dl>`;
 function comic(n) {
   const c = COMICS[n - 1]; if (!c) return comics();
   st.ep = n; save();
-  const ts = TERMS.filter(t => t[3].includes(n)), prev = COMICS[n - 2], next = COMICS[n];
-  main.innerHTML = `<article class="만화 reader"><header><p class="k"><a href="#/comic">만화 목록</a></p><h1>${n}화. ${esc(c.t)}</h1><p class="mute">${esc(c.k)}</p></header>
-    <div class="strip">${[1, 2].map(k => `<img src="assets/comic/${pad(n)}-${k}.webp" width="919" height="1599" alt="${n}화 ${esc(c.t)}, ${k}번째 쪽. ${esc(ts.map(t => `${t[0]}: ${t[1]}`).join(', '))}">`).join('')}</div>
+  const ts = TERMS.filter(t => t[5].includes(n)), prev = COMICS[n - 2], next = COMICS[n];
+  main.innerHTML = `<article class="만화 reader"><header><p class="k"><a href="#/comic">만화 목록</a></p><h1>${n}화. ${esc(c.t)}</h1><p class="mute">${esc(withRead(c.k))}</p></header>
+    <div class="strip">${[1, 2].map(k => `<img src="assets/comic/${pad(n)}-${k}.webp" width="919" height="1599" alt="${n}화 ${esc(c.t)}, ${k}번째 쪽. ${esc(ts.map(t => `${t[0]}(${t[1]}): ${t[2]}`).join(', '))}">`).join('')}</div>
     <h2>이 화의 용어</h2>${termList(ts)}
     <div class="end"><a class="btn pri in" href="#/quiz/c${n}">${n}화 문제 풀기</a>${next ? `<a class="btn" href="#/comic/${n + 1}">다음 화 보기</a>` : ''}</div>
     <nav class="pn" aria-label="이전·다음 화">${prev ? `<a href="#/comic/${n - 1}"><small>이전</small>${n - 1}화. ${esc(prev.t)}</a>` : ''}${next ? `<a href="#/comic/${n + 1}"><small>다음</small>${n + 1}화. ${esc(next.t)}</a>` : ''}</nav></article>`;
 }
 function terms() {
-  main.innerHTML = `<div class="만화 dict"><p class="k"><a href="#/comic">만화 목록</a></p><h1>용어 사전 ${TERMS.length}개</h1><label class="sf"><input id="tq" type="search" placeholder="영어나 우리말로 찾기" aria-label="용어 찾기" autocomplete="off"></label><div id="tl" aria-live="polite"></div></div>`;
-  const show = () => { const w = $('#tq').value.trim().toLowerCase(), l = TERMS.filter(t => `${t[0]} ${t[1]} ${t[2]}`.toLowerCase().includes(w)); $('#tl').innerHTML = l.length ? termList(l, true) : '<p class="mute">찾는 용어가 없습니다. 더 짧게 적어 보세요.</p>'; };
+  main.innerHTML = `<div class="만화 dict"><p class="k"><a href="#/comic">만화 목록</a></p><h1>용어 사전 ${TERMS.length}개</h1><label class="sf"><input id="tq" type="search" placeholder="영어, 독음, 뜻으로 찾기" aria-label="용어 찾기" autocomplete="off"></label><div id="tl" aria-live="polite"></div></div>`;
+  const show = () => { const w = $('#tq').value.trim().toLowerCase(), l = TERMS.filter(t => t.slice(0, 5).join(' ').toLowerCase().includes(w)); $('#tl').innerHTML = l.length ? termList(l, true) : '<p class="mute">찾는 용어가 없습니다. 더 짧게 적어 보세요.</p>'; };
   $('#tq').oninput = show; show();
 }
 
@@ -121,7 +126,7 @@ function note(id, view, sec) {
 function pick() {
   main.innerHTML = `<h1>어떤 문제를 풀까요?</h1><div class="row" style="margin-top:20px"><a class="btn pri" href="#/quiz/all">164문항 전체</a><a class="btn" href="#/quiz/random">무작위 20문항</a><a class="btn" href="#/quiz/rest">안 푼 문제만</a></div>
     <div class="pick">${SUBJ.map(s => { const ns = NOTES.filter(n => n.subject === s && n.quiz); return `<section class="${s}"><h2>${s}</h2>${ns.map(n => { const x = stat(qs(n)); return `<a class="unit" href="#/quiz/${n.id}"><b>${esc(n.title)}</b><span>${x.done ? `${x.ok}/${x.all} 정답` : `${x.all}문항`}</span></a>`; }).join('')}<a class="unit" href="#/quiz/${s}"><b>${s} 전체</b><span>${ns.flatMap(qs).length}문항</span></a></section>`; }).join('')}</div>
-    <section class="만화 cpick"><h2>만화 의학용어 160문항</h2><div class="pick">${PARTS.map(([t], i) => { const x = stat(CQUIZ.filter(q => COMICS[q.ep - 1].part === i)); return `<a class="unit" href="#/quiz/p${i + 1}"><b>${i + 1}부. ${t}</b><span>${x.done ? `${x.ok}/${x.all} 정답` : `${x.all}문항`}</span></a>`; }).join('')}<a class="unit" href="#/quiz/comic"><b>만화 문제 전체</b><span>160문항</span></a><a class="unit" href="#/quiz/comic20"><b>만화 무작위</b><span>20문항</span></a></div></section>`;
+    <section class="만화 cpick"><h2>만화 의학용어 ${CQUIZ.length}문항</h2><div class="pick">${PARTS.map(([t], i) => { const x = stat(CQUIZ.filter(q => COMICS[q.ep - 1].part === i)); return `<a class="unit" href="#/quiz/p${i + 1}"><b>${i + 1}부. ${t}</b><span>${x.done ? `${x.ok}/${x.all} 정답` : `${x.all}문항`}</span></a>`; }).join('')}<a class="unit" href="#/quiz/comic"><b>만화 문제 전체</b><span>${CQUIZ.length}문항</span></a><a class="unit" href="#/quiz/comic20"><b>만화 무작위</b><span>20문항</span></a></div></section>`;
 }
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 let run = null;
@@ -133,7 +138,7 @@ function start(k) {
   else if (k === 'wrong') [list, name] = [ALLQ.filter(q => st.wrong.includes(q.n)), '오답 다시 풀기'];
   else if (k === 'comic') [list, name] = [CQUIZ, '만화 문제 전체'];
   else if (k === 'comic20') [list, name] = [shuffle(CQUIZ).slice(0, 20), '만화 무작위 20문항'];
-  else if (/^p[1-6]$/.test(k)) [list, name] = [CQUIZ.filter(q => COMICS[q.ep - 1].part === k[1] - 1), `만화 ${k[1]}부`];
+  else if (/^p[1-8]$/.test(k)) [list, name] = [CQUIZ.filter(q => COMICS[q.ep - 1].part === k[1] - 1), `만화 ${k[1]}부`];
   else if (/^c\d+$/.test(k) && COMICS[k.slice(1) - 1]) [list, name] = [epq(+k.slice(1)), `만화 ${k.slice(1)}화`];
   else if (SUBJ.includes(k)) [list, name] = [NOTES.filter(n => n.subject === k).flatMap(qs), k];
   else if (byId[k] && byId[k].quiz) [list, name] = [qs(byId[k]), `${byId[k].subject} ${byId[k].period}교시`];
@@ -146,7 +151,7 @@ function ask(focus) {
   main.innerHTML = `<div class="qz ${n.cls}"><div class="qtop"><span>${run.name}</span><span>${run.i + 1} / ${run.list.length}</span></div><div class="prog"><i style="width:${100 * (run.i + (c ? 1 : 0)) / run.list.length}%"></i></div>
     <h1 class="q" tabindex="-1"><small>${n.no}</small>${esc(q.q)}</h1>
     <div class="opts">${q.o.map((o, k) => { const v = k + 1, cl = c ? (v === q.a ? 'r' : v === c ? 'w' : '') : ''; return `<button data-c="${v}" class="${cl}"${c ? ' disabled' : ''}><i>${v}</i><span>${esc(o)}</span>${cl ? `<em>${cl === 'r' ? '정답' : '내 답'}</em>` : ''}</button>`; }).join('')}</div>
-    <div aria-live="polite">${c ? `<div class="exp"><b class="${c === q.a ? 'o' : 'x'}">${c === q.a ? '맞았어요' : `틀렸어요. 정답은 ${q.a}번입니다.`}</b>${rich(q.e)}<br><a href="${n.href}">${n.go}</a></div>` : ''}</div>
+    <div aria-live="polite">${c ? `<div class="exp"><b class="${c === q.a ? 'o' : 'x'}">${c === q.a ? '맞았어요' : `틀렸어요. 정답은 ${q.a}번입니다.`}</b>${rich(q.e)}${readLine(q)}<br><a href="${n.href}">${n.go}</a></div>` : ''}</div>
     <div class="row qnav">${run.i ? '<button class="btn" id="pv">이전</button>' : ''}<button class="btn ${c ? 'pri in' : ''}" id="nx">${last ? '결과 보기' : c ? '다음 문제' : '건너뛰기'}</button></div></div>`;
   main.querySelectorAll('.opts button').forEach(b => b.onclick = () => choose(+b.dataset.c));
   $('#nx').onclick = go; if (run.i) $('#pv').onclick = () => { run.i--; ask(true); };
@@ -177,7 +182,7 @@ const flat = x => Array.isArray(x) ? x.map(flat).join(' · ') : x;
 const INDEX = [
   ...NOTES.flatMap(n => [{ s: n.subject, h: `#/note/${n.id}`, k: `${n.subject} ${n.period}교시 노트`, t: n.title, x: n.core },
     ...n.sections.map((s, i) => ({ s: n.subject, h: `#/note/${n.id}/s${i}`, k: `${n.subject} ${n.period}교시 노트`, t: s.t, x: [s.sub, ...s.b.map(b => flat(b[1]))].filter(Boolean).join(' · ') }))]),
-  ...TERMS.map(t => ({ s: '만화', h: `#/comic/${t[3][0]}`, k: `의학용어, 만화 ${t[3][0]}화`, t: `${t[0]} = ${t[1]}`, x: t[2] })),
+  ...TERMS.map(t => ({ s: '만화', h: `#/comic/${t[5][0]}`, k: `의학용어, 만화 ${t[5][0]}화`, t: `${t[0]}(${t[1]}) = ${t[2]}`, x: t[3] ? `${t[3]} ${t[4]}` : '' })),
   ...ALLQ.map(q => { const n = src(q); return { s: n.cls, h: `#/q/${q.n}`, k: q.ep ? n.no : `${n.cls} ${q.n}번 문제`, t: q.q, x: `${q.o.join(' · ')} · ${q.e}` }; })
 ].map(e => ({ ...e, l: (e.t + ' ' + e.x).toLowerCase() }));
 function hl(s, ws) { const re = new RegExp(`(${ws.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi'); return s.split(re).map((p, i) => i % 2 ? `<mark>${esc(p)}</mark>` : esc(p)).join(''); }
@@ -187,7 +192,7 @@ function search() {
   const box = $('#sq'), out = $('#hits');
   const show = () => {
     lastQ = box.value; const ws = lastQ.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    if (!ws.length) { out.innerHTML = '<p class="mute">노트 21교시, 만화 용어, 324문항에서 찾습니다.</p>'; return; }
+    if (!ws.length) { out.innerHTML = `<p class="mute">노트 21교시, 만화 용어, ${ALLQ.length}문항에서 찾습니다.</p>`; return; }
     const hit = INDEX.filter(e => ws.every(w => e.l.includes(w))).sort((a, b) => ws.some(w => b.t.toLowerCase().includes(w)) - ws.some(w => a.t.toLowerCase().includes(w)));
     out.innerHTML = `<p class="mute">${hit.length ? `${hit.length}건${hit.length > 60 ? ', 앞의 60건만 보여 드려요' : ''}` : '찾는 내용이 없습니다. 더 짧은 낱말로 찾아보세요.'}</p>` + hit.slice(0, 60).map(e => {
       const at = Math.max(0, ...ws.map(w => e.x.toLowerCase().indexOf(w))), a = Math.max(0, at - 36);

@@ -1,287 +1,356 @@
-# 용어 | 뜻 | 원말 | 나오는 화
-18G | 굵은 주삿바늘 크기 | 18 Gauge | 52
-#36 | 왼쪽 아래 첫째 큰어금니 번호 | - | 61
-AAP | 아세트아미노펜 (해열진통제) | Acetaminophen | 57
-ABGA | 동맥혈 가스 검사 | Arterial Blood Gas Analysis | 59
-ABR | 절대안정 | Absolute Bed Rest | 13
-AC | 식사 전 | ante cibum | 21
-ADL | 일상생활 동작 | Activities of Daily Living | 41 70
-AED | 자동심장충격기 | Automated External Defibrillator | 69
-air mattress | 공기가 들어간 매트 | - | 72
-alcohol | 술 | - | 63
-alert | 또렷하게 깨어 있음 | - | 55
-allergy | 알레르기 | - | 52 67 80
-ambulation | 걷기 운동 | - | 74
-anesthesia | 마취 | - | 61
-ankle | 발목 | - | 62
-anti | 항생제 | Antibiotics | 52 53 54
-antihistamine | 항히스타민제 (가려움 줄이는 약) | - | 67
-Apgar | 신생아 건강 점수 (10점 만점) | Apgar score | 56
-appe | 맹장 수술 (충수 절제술) | Appendectomy | 58
-AR | 알레르기 비염 | Allergic Rhinitis | 68
-AROM | 스스로 관절을 움직이기 | Active Range Of Motion | 70
-arrest | 심정지, 심장이 멈춤 | Cardiac arrest | 69
-ASAP | 되도록 빨리 | As Soon As Possible | 32
-aspiration | 음식이 숨길로 잘못 넘어감 | - | 73
-AST | 피부반응검사 | After Skin Test | 29
-autoclave | 뜨거운 증기로 하는 소독 | - | 78
-bed bath | 침대에서 하는 목욕 | - | 76
-bed ridden | 누워서만 지내는 상태 | - | 72
-bed sore | 욕창, 눌려서 생긴 상처 | - | 72
-belt | 안전띠 | - | 74
-benign | 양성 (암이 아님) | - | 64
-BID | 하루 두 번 | bis in die | 22 65
-biopsy | 조직검사 | - | 64
-blanket | 담요 | - | 71
-bleeding | 출혈 | - | 58
-BM | 배변 | Bowel Movement | 45
-BMI | 키와 몸무게로 보는 비만도 | Body Mass Index | 64
-bovie | 전기로 자르고 피를 멎게 하는 기구 | Bovie | 58
-BP | 혈압 | Blood Pressure | 5 51 69 71 80
-brain CT | 뇌 CT | Computed Tomography | 63
-BST | 혈당검사 | Blood Sugar Test | 12 55 63
-BT | 체온 | Body Temperature | 25 53 57 71
-BWt | 몸무게 | Body Weight | 57 79
-C/S | 제왕절개 | Cesarean Section | 40
-cap | 캡슐 약 | Capsule | 65
-cardiac enzyme | 심장 효소 검사 | - | 51
-caries | 충치 | - | 61
-cataract | 백내장 | - | 66
-CBC | 전체혈구검사 (피검사) | Complete Blood Count | 15 51
-cervix | 자궁 입구 (자궁경부) | - | 56
-CFS | 대장내시경 | Colonofiberscopy | 64
-chart | 진료 기록 | - | 80
-chest pain | 가슴 통증 | - | 51
-chilling | 오한, 몸이 떨림 | - | 71
-clean | 깨끗함 | - | 60
-clear | 깨끗함, 이상 없음 | - | 57
-consent | 동의서 | - | 51
-contact precaution | 접촉주의 (닿아서 옮는 균 조심) | - | 75
-cough | 기침 | - | 54
-count | 개수 세기 | - | 78
-CPR | 심폐소생술 | Cardiopulmonary Resuscitation | 19 69
-crown | 이를 덮어씌우는 치료 | - | 61
-crutch | 목발 | - | 62
-CSR | 중앙공급실 (물품 소독하는 곳) | Central Supply Room | 78
-CT | 컴퓨터 단층촬영 | Computed Tomography | 4
-cuff | 혈압 잴 때 팔에 감는 띠 | - | 71
-culture | 균 배양검사 | - | 53
-CV | 심장내과를 부르는 말 | Cardiovascular | 51 69
-CXR | 가슴 엑스레이 | Chest X-Ray | 38 52 54 74
-D duty | 낮 근무 | Day duty | 79
-D/C | 중단 | Discontinue | 20 64
-D/C | 퇴원 | Discharge | 20 53 54 60
-DDI | 약끼리 서로 영향을 주는 것 | Drug-Drug Interaction | 65
-deep breathing | 심호흡 | - | 77
-DM | 당뇨병 | Diabetes Mellitus | 46 53
-DR | 분만실 | Delivery Room | 56
-drain | 피나 물을 빼내는 관 (배액관) | - | 77
-dressing | 상처 소독하고 덮기 | - | 3
-dressing set | 상처 소독 도구 묶음 | - | 78
-drowsy | 자꾸 잠들려고 하는 상태 | - | 69
-dry | 마름, 건조함 | - | 76
-Dx | 진단 | Diagnosis | 11
-dysphagia | 삼키기 어려움 | - | 73
-E4VTM6 | 눈뜨기 4, 말하기는 관 때문에 못 잼, 움직임 6 | Eye 4, Verbal T, Motor 6 | 59
-ear | 귀 | - | 57
-ECG | 심전도 (EKG라고도 해요) | Electrocardiogram | 16 51 52
-endo | 신경치료 | Endodontic treatment | 61
-EO gas | 가스로 하는 소독 | Ethylene Oxide gas | 78
-epidural | 무통주사 (경막외 마취) | Epidural anesthesia | 56
-ER | 응급실 | Emergency Room | 7 51
-ETA | 도착 예정 시간 | Estimated Time of Arrival | 69
-expire | 유효기간 | Expiration date | 78
-extubation | 숨 쉬는 관을 빼기 | - | 59
-f/u | 다시 확인하기 | Follow-Up | 54 57 60 64
-fall | 낙상, 넘어짐 | - | 79
-fall risk | 넘어질 위험이 큼 | - | 74
-feeding | 식사 돕기 | - | 73
-fever | 열 | - | 53 57
-FHR | 태아 심박수 (보통 110~160번) | Fetal Heart Rate | 56
-flu | 독감 | Influenza | 80
-foley | 소변줄 | Foley catheter | 53
-forceps | 집게, 겸자 | - | 78
-Fowler | 윗몸을 세워 앉은 자세 | Fowler's position | 73
-full dilatation | 자궁 입구가 다 열림 (약 10센티) | - | 56
-fundus | 안저, 눈 안쪽 바닥 | - | 66
-Fx | 골절 | Fracture | 39 62
-G1P0 | 임신 1번, 출산 0번 (첫 아기) | Gravida 1, Para 0 | 56
-GA | 전신마취 | General Anesthesia | 58
-gait training | 걷기 연습 | - | 70
-gauze count | 거즈 개수 세기 | - | 58
-GCS | 의식 상태 점수 | Glasgow Coma Scale | 59 63
-GFS | 위내시경 | Gastrofiberscopy | 64
-glove | 장갑 | - | 75
-gown | 덧입는 보호 가운 | - | 75
-gtt | 방울로 넣는 약 | guttae | 65
-HA | 두통 | Headache | 44
-hand hygiene | 손 위생, 손 씻기 | - | 75
-handover | 환자를 넘겨주며 설명하기 | - | 69
-HD | 혈액투석 | Hemodialysis | 24
-head | 아기 머리 | - | 56
-home med | 집에서 먹는 약 | Home medication | 60
-HR | 심박수 | Heart Rate | 26 51
-hs | 자기 전 | hora somni | 31 65
-HTN | 고혈압 | Hypertension | 53 80
-Hx | 병력, 지난 병 | History | 39
-hydration | 물을 충분히 마시기 | - | 57
-hypo | 저혈당 | Hypoglycemia | 55
-I/O | 섭취량과 배설량 | Intake / Output | 17 53
-ICH | 머릿속 출혈 | Intracranial Hemorrhage | 63
-ICU | 중환자실 | Intensive Care Unit | 6
-IM | 근육주사 | Intramuscular | 18
-imp | 이 모양 본뜨기 | Impression | 61
-incision | 절개, 피부를 여는 것 | - | 58
-independent | 도움 없이 혼자 할 수 있음 | - | 70
-injection | 목 등이 빨갛게 충혈됨 (원래 뜻은 주사) | - | 57
-insomnia | 잠이 안 옴, 불면 | - | 79
-intake | 먹고 마신 양 | - | 73
-IOP | 안압, 눈 속의 압력 | Intraocular Pressure | 66
-isolation | 격리 | - | 75
-itching | 가려움 | - | 67
-IV | 정맥주사 | Intravenous | 9 51 52 54
-IV line | 수액 줄 | - | 74
-IV site | 수액 바늘이 꽂힌 자리 | - | 76
-keep | 그대로 이어서 하기 | - | 53
-L-tube | 콧줄 (비위관) | Levin tube | 36
-lab | 피검사 같은 검사 결과 | Laboratory | 52 74
-label | 이름표 스티커 | - | 74
-labor | 진통, 분만 과정 | - | 56
-lac | 찢어진 상처 | Laceration | 63
-lap chole | 복강경 쓸개 제거 수술 | Laparoscopic Cholecystectomy | 52
-LDL | 나쁜 콜레스테롤 | Low-Density Lipoprotein | 64
-lens | 수정체, 눈 속의 렌즈 | - | 66
-linen | 침대보, 이불, 환자복 | - | 75
-LOC | 의식을 잃음 | Loss Of Consciousness | 63
-lotion | 로션 | - | 76
-Lt. | 왼쪽 | Left | 72
-marking | 펜으로 표시하기 | - | 52
-mental | 의식 상태 | Mental status | 55 69
-mess | 수술칼 | Messer (독일어) | 58
-MI | 심근경색 | Myocardial Infarction | 51
-mild fever | 미열 | - | 71
-MMT | 근육 힘 검사 (0~5점) | Manual Muscle Test | 70
-MN | 밤 12시, 자정 | Midnight | 52
-MRI | 자기공명영상 | Magnetic Resonance Imaging | 10
-mydriatics | 눈동자를 키우는 안약 (산동제) | - | 66
-N duty | 밤 근무 | Night duty | 63
-N/S | 생리식염수 | Normal Saline | 28
-N/V | 메스꺼움과 구토 | Nausea / Vomiting | 43
-nasal spray | 코에 뿌리는 약 | - | 68
-new patient | 처음 오신 환자 | - | 80
-normal | 정상 | - | 63 66
-notify | 의사에게 알리다 | - | 51 53 55 69 71
-NPO | 금식 | nil per os | 1 23 52 60 64 71
-NR | 신생아실 | Nursery | 56
-NRS | 통증 점수 (0~10점) | Numeric Rating Scale | 27 53
-NSAID | 소염진통제 | Non-Steroidal Anti-Inflammatory Drug | 62
-NSVD | 자연분만 | Normal Spontaneous Vaginal Delivery | 56
-O2 | 산소 | Oxygen | 77
-O2 2L | 산소를 1분에 2리터씩 | Oxygen 2 Liters | 54
-obey | 시키는 대로 움직임 | Obey command | 59
-OD | 오른쪽 눈 | oculus dexter | 66
-off | 쉬는 날 | - | 63
-oint | 연고 | Ointment | 65
-OP | 수술 | Operation | 8 77
-OP site | 수술할 부위 | Operation site | 52
-OPD | 외래 (입원하지 않고 진료) | Outpatient Department | 60 80
-OR | 수술실 | Operating Room | 8
-oral care | 입안 닦아 드리기 | - | 73
-OS | 왼쪽 눈 | oculus sinister | 66
-OS | 정형외과 | Orthopedic Surgery | 49
-OT | 작업치료 | Occupational Therapy | 30
-OTC | 처방전 없이 사는 약 | Over-The-Counter | 65
-pain | 통증 | - | 79
-PaO2 | 동맥 피 속의 산소 압력 | - | 59
-PC | 식사 후 | post cibum | 21 60
-PCI | 막힌 심장 혈관을 뚫는 시술 | Percutaneous Coronary Intervention | 51
-penicillin | 페니실린 (항생제의 한 종류) | - | 52
-perineal care | 회음부 씻어 드리기 | - | 76
-pillow | 베개 | - | 72
-pneumonia | 폐렴 | - | 54
-PNS view | 코 옆 빈 공간을 찍는 엑스레이 | Paranasal Sinus view | 68
-PO | 입으로, 먹는 약 | per os | 23 54 55 58
-POD 1 | 수술하고 1일째 | Post-Operative Day 1 | 53
-polyp | 용종, 작은 혹 | - | 64
-position change | 자세 바꾸기 | - | 72
-PPE | 보호구 (장갑, 가운, 마스크 등) | Personal Protective Equipment | 75
-pre-op | 수술 전 | Pre-operative | 52
-privacy | 사생활, 몸 가려 드리기 | - | 76
-PRN | 필요할 때 | pro re nata | 31 53 80
-PROM | 치료사가 관절을 움직여 주기 | Passive Range Of Motion | 70
-PT | 물리치료 | Physical Therapy | 30
-PT | 피가 굳는 시간 검사 | Prothrombin Time | 52
-pulp | 이 속의 신경과 혈관 | - | 61
-QID | 하루 네 번 | quater in die | 22
-R/O | ~가 아닌지 확인하기 | Rule Out | 63
-rash | 발진, 피부에 돋은 것 | - | 67
-recheck | 다시 재기 | - | 55 71 80
-redness | 피부가 붉어짐 | - | 72
-rhinorrhea | 콧물 | - | 68
-RICE | 쉬기, 얼음찜질, 붕대 감기, 올리기 | Rest, Ice, Compression, Elevation | 62
-RN | 간호사 | Registered Nurse | 50
-ROM | 관절 운동 범위 | Range Of Motion | 42
-ROSC | 심장이 다시 스스로 뜀 | Return Of Spontaneous Circulation | 69
-rounding | 병실을 돌며 살피기 | - | 79
-RR | 호흡수 | Respiratory Rate | 34
-RR | 회복실 | Recovery Room | 58
-Rt. | 오른쪽 (왼쪽은 Lt.) | Right | 62
-Rx | 처방 | Prescription | 11 65
-S/O | 실밥 뽑기 | Stitch Out | 60
-sacrum | 엉치뼈, 꼬리뼈 바로 위 | - | 72
-SC | 피하주사 | Subcutaneous | 33
-scale | 체중계 | - | 79
-scaling | 스케일링, 치석 없애기 | - | 61
-scratch | 긁기 | - | 67
-SD | 죽처럼 부드러운 식사 | Soft Diet | 54
-self | 스스로 숨쉬기 | Self respiration | 59
-septum | 코 가운데 벽 (비중격) | Nasal septum | 68
-shampoo | 머리 감겨 드리기 | - | 76
-sheet | 침대보 | - | 72
-side rail | 침대 난간 | - | 77
-sinusitis | 축농증 (부비동염) | - | 68
-skin | 피부 | - | 76
-sneezing | 재채기 | - | 68
-SOAP | 네 칸으로 나눠 쓰는 기록 | Subjective, Objective, Assessment, Plan | 48
-SOB | 숨참, 호흡곤란 | Shortness Of Breath | 14
-specimen | 검사할 소변 대변 피 (검체) | - | 74
-splint | 부목 | - | 62
-SpO2 | 산소포화도 | Oxygen Saturation | 35 54
-sprain | 삠, 염좌 | - | 62
-sputum | 가래 | - | 54
-ST elevation | 심전도 선이 올라간 위험 신호 | - | 51
-stable | 안정된 상태 | - | 55 60
-stage 1 | 1단계 (붉지만 벗겨지지 않음) | - | 72
-STAT | 지금 바로 | statim | 32 51
-stool | 대변 | - | 74
-suction | 피나 가래를 빨아내기 | - | 58 59
-suture | 꿰매기, 봉합 | - | 58 63
-swelling | 부기, 부어오름 | - | 62 79
-syr | 시럽, 물약 | Syrup | 65
-TA | 교통사고 | Traffic Accident | 62
-tab | 알약 | Tablet | 65
-Td | 파상풍 예방주사 | Tetanus, diphtheria | 63
-thickener | 음식을 걸쭉하게 하는 가루 | - | 73
-throat | 목 안, 목구멍 | - | 57
-TID | 하루 세 번 | ter in die | 22 60
-time out | 수술 직전에 모두 멈추고 확인하기 | - | 58
-toothache | 치통 | - | 61
-transfer | 환자분 옮기기 | - | 74
-turbinate | 콧속 양옆의 살 (비갑개) | - | 68
-Tx | 치료 | Treatment | 11
-U/A | 소변검사 | Urinalysis | 37 74
-U/O | 소변량 | Urine Output | 73 79
-URI | 감기 (상기도 감염) | Upper Respiratory Infection | 57
-urticaria | 두드러기 | - | 67
-V/A | 시력 | Visual Acuity | 66
-V/S | 활력징후 (혈압 맥박 호흡 체온) | Vital Signs | 2 51 60 71 77
-vaccine | 예방접종 약 | - | 80
-vent | 인공호흡기 | Ventilator | 59
-W/C | 휠체어 | Wheelchair | 47 74
-walker | 보행기 | - | 70
-waste | 의료폐기물 | Medical waste | 75
-wean | 천천히 줄이다 | - | 54
-weaning | 인공호흡기 도움을 천천히 줄이기 | - | 59
-wound | 상처 | - | 60
-wrist band | 환자 이름 팔찌 | - | 74
-X-ray | 엑스레이 | - | 61 62
+# 용어 | 독음 | 뜻 | 원말 | 원말 독음 | 나오는 화   (원말이 없으면 -)
+18G | 십팔 게이지 | 굵은 주삿바늘 크기 | 18 Gauge | 에이틴 게이지 | 52
+#36 | 삼십육 번 | 왼쪽 아래 첫째 큰어금니 번호 | - | - | 61
+AAP | 에이에이피 | 아세트아미노펜 (해열진통제) | Acetaminophen | 아세트아미노펜 | 57
+ABGA | 에이비지에이 | 동맥혈 가스 검사 | Arterial Blood Gas Analysis | 아티어리얼 블러드 가스 어낼리시스 | 59
+ABR | 에이비알 | 절대안정 | Absolute Bed Rest | 앱솔루트 베드 레스트 | 13 86
+AC | 에이씨 | 식사 전 | ante cibum | 안테 시붐 | 21 82
+ADL | 에이디엘 | 일상생활 동작 | Activities of Daily Living | 액티비티스 오브 데일리 리빙 | 41 70
+Adm | 어드미션 | 입원 | Admission | 어드미션 | 88
+AED | 에이이디 | 자동심장충격기 | Automated External Defibrillator | 오토메이티드 익스터널 디피브릴레이터 | 69
+air mattress | 에어 매트리스 | 공기가 들어간 매트 | - | - | 72
+alcohol | 알코올 | 술 | - | - | 63
+alert | 얼러트 | 또렷하게 깨어 있음 | - | - | 55
+allergy | 알러지 | 알레르기 | - | - | 52 67 80 93
+alopecia | 앨러피시아 | 머리카락이 빠짐, 탈모 | - | - | 97
+ambulation | 앰뷸레이션 | 걷기 운동 | - | - | 74
+ANC | 에이엔씨 | 균과 싸우는 백혈구 수 | Absolute Neutrophil Count | 앱솔루트 뉴트로필 카운트 | 97
+anesthesia | 애네스시지아 | 마취 | - | - | 61
+ankle | 앵클 | 발목 | - | - | 62
+anti | 안티 | 항생제 | Antibiotics | 안티바이오틱스 | 52 53 54
+antiemetic | 안티이메틱 | 구토를 막는 약 | - | - | 97
+antihistamine | 안티히스타민 | 항히스타민제 (가려움 줄이는 약) | - | - | 67
+Apgar | 아프가 | 신생아 건강 점수 (10점 만점) | Apgar score | 아프가 스코어 | 56
+appe | 아뻬 | 맹장 수술 (충수 절제술) | Appendectomy | 아펜덱토미 | 58
+AR | 에이알 | 알레르기 비염 | Allergic Rhinitis | 얼러직 라이나이티스 | 68
+AROM | 에이롬 (에이알오엠) | 스스로 관절을 움직이기 | Active Range Of Motion | 액티브 레인지 오브 모션 | 70
+arrest | 어레스트 | 심정지, 심장이 멈춤 | Cardiac arrest | 카디악 어레스트 | 69
+artifact | 아티팩트 | 움직임 등으로 생긴 사진 번짐 | - | - | 93
+ASAP | 에이에스에이피 | 되도록 빨리 | As Soon As Possible | 애즈 순 애즈 파서블 | 32
+aspiration | 애스피레이션 | 음식이 숨길로 잘못 넘어감 | - | - | 73
+AST | 에이에스티 | 피부반응검사 | After Skin Test | 애프터 스킨 테스트 | 29 83
+autoclave | 오토클레이브 | 뜨거운 증기로 하는 소독 | - | - | 78
+AVF | 에이브이에프 | 투석용으로 만든 팔 혈관 | Arteriovenous Fistula | 아티어리오비너스 피스툴라 | 96
+bed bath | 베드 배스 | 침대에서 하는 목욕 | - | - | 76
+bed ridden | 베드 리든 | 누워서만 지내는 상태 | - | - | 72
+bed sore | 베드 소어 | 욕창, 눌려서 생긴 상처 | - | - | 72
+belt | 벨트 | 안전띠 | - | - | 74
+benign | 비나인 | 양성 (암이 아님) | - | - | 64
+BID | 비아이디 | 하루 두 번 | bis in die | 비스 인 디에 | 22 65 82
+biopsy | 바이옵시 | 조직검사 | - | - | 64
+blanket | 블랭킷 | 담요 | - | - | 71
+bleeding | 블리딩 | 출혈 | - | - | 58 91
+BM | 비엠 | 배변 | Bowel Movement | 바월 무브먼트 | 45 85
+BMI | 비엠아이 | 키와 몸무게로 보는 비만도 | Body Mass Index | 바디 매스 인덱스 | 64
+bovie | 보비 | 전기로 자르고 피를 멎게 하는 기구 | Bovie | 보비 | 58
+BP | 비피 | 혈압 | Blood Pressure | 블러드 프레셔 | 5 51 69 71 80 81
+BR | 비알 | 침대에서 쉬기 | Bed Rest | 베드 레스트 | 86
+brain CT | 브레인 씨티 | 뇌 CT | Computed Tomography | 컴퓨티드 토모그래피 | 63 91
+brake | 브레이크 | 바퀴 잠금장치 | - | - | 86
+BST | 비에스티 | 혈당검사 | Blood Sugar Test | 블러드 슈거 테스트 | 12 55 63
+BT | 비티 | 체온 | Body Temperature | 바디 템퍼러처 | 25 53 57 71 81
+BWt | 바디 웨이트 | 몸무게 | Body Weight | 바디 웨이트 | 57 79 92
+C/C | 씨씨 (치프 컴플레인트) | 제일 불편한 증상 | Chief Complaint | 치프 컴플레인트 | 89
+C/S | 씨에스 | 제왕절개 | Cesarean Section | 시저리언 섹션 | 40
+cap | 캡 | 캡슐 약 | Capsule | 캡슐 | 65
+cardiac enzyme | 카디악 엔자임 | 심장 효소 검사 | - | - | 51
+caries | 캐리즈 | 충치 | - | - | 61
+cataract | 캐터랙트 | 백내장 | - | - | 66
+CBC | 씨비씨 | 전체혈구검사 (피검사) | Complete Blood Count | 컴플리트 블러드 카운트 | 15 51 87 94
+cervix | 서빅스 | 자궁 입구 (자궁경부) | - | - | 56
+CFS | 씨에프에스 | 대장내시경 | Colonofiberscopy | 콜로노파이버스코피 | 64
+chart | 차트 | 진료 기록 | - | - | 80
+chest pain | 체스트 페인 | 가슴 통증 | - | - | 51
+chilling | 칠링 | 오한, 몸이 떨림 | - | - | 71
+citrate | 시트레이트 | 하늘색 뚜껑 통에 든 항응고제 | - | - | 94
+clean | 클린 | 깨끗함 | - | - | 60
+clear | 클리어 | 깨끗함, 이상 없음 | - | - | 57
+coagulation | 코애귤레이션 | 피가 굳는 검사 (응고 검사) | - | - | 94
+compliance | 컴플라이언스 | 약속한 치료를 잘 지킴 | - | - | 98
+consent | 컨센트 | 동의서 | - | - | 51
+contact precaution | 컨택트 프리코션 | 접촉주의 (닿아서 옮는 균 조심) | - | - | 75
+contrast | 콘트라스트 | 조영제 (사진이 잘 보이게 하는 약) | Contrast media | 콘트라스트 미디어 | 93
+cough | 코프 | 기침 | - | - | 54
+count | 카운트 | 개수 세기 | - | - | 78
+CPR | 씨피알 | 심폐소생술 | Cardiopulmonary Resuscitation | 카디오펄머너리 리서시테이션 | 19 69
+cramp | 크램프 | 쥐, 근육 경련 | - | - | 96
+critical value | 크리티컬 밸류 | 바로 알려야 하는 위험한 수치 | - | - | 94
+crown | 크라운 | 이를 덮어씌우는 치료 | - | - | 61
+crutch | 크러치 | 목발 | - | - | 62
+CSR | 씨에스알 | 중앙공급실 (물품 소독하는 곳) | Central Supply Room | 센트럴 서플라이 룸 | 78
+CT | 씨티 | 컴퓨터 단층촬영 | Computed Tomography | 컴퓨티드 토모그래피 | 4
+CTx | 씨티엑스 (키모) | 항암 약물치료 | Chemotherapy | 키모세러피 | 97
+cuff | 커프 | 혈압 잴 때 팔에 감는 띠 | - | - | 71
+culture | 컬처 | 균 배양검사 | - | - | 53
+CV | 씨브이 | 심장내과를 부르는 말 | Cardiovascular | 카디오배스큘러 | 51 69
+CVA | 씨브이에이 | 뇌졸중 | Cerebrovascular Accident | 세레브로배스큘러 액시던트 | 91
+CXR | 씨엑스알 | 가슴 엑스레이 | Chest X-Ray | 체스트 엑스레이 | 38 52 54 74 87 90
+D duty | 데이 듀티 | 낮 근무 | Day duty | 데이 듀티 | 79
+D/C | 디씨 | 중단 | Discontinue | 디스컨티뉴 | 20 64
+D/C | 디씨 | 퇴원 | Discharge | 디스차지 | 20 53 54 60 88 90 100
+DDI | 디디아이 | 약끼리 서로 영향을 주는 것 | Drug-Drug Interaction | 드러그 드러그 인터랙션 | 65
+deep breathing | 딥 브리딩 | 심호흡 | - | - | 77
+delirium | 딜리리엄 | 섬망, 갑자기 정신이 흐려짐 | - | - | 95
+dementia | 디멘시아 | 치매 | - | - | 95
+diaper | 다이어퍼 | 기저귀 | - | - | 85
+DM | 디엠 | 당뇨병 | Diabetes Mellitus | 다이아비티스 멜리터스 | 46 53 90
+DM diet | 디엠 다이어트 | 당뇨식 | Diabetes Mellitus diet | 다이아비티스 멜리터스 다이어트 | 84
+DR | 디알 | 분만실 | Delivery Room | 딜리버리 룸 | 56
+drain | 드레인 | 피나 물을 빼내는 관 (배액관) | - | - | 77
+dressing | 드레싱 | 상처 소독하고 덮기 | - | - | 3 98
+dressing set | 드레싱 세트 | 상처 소독 도구 묶음 | - | - | 78
+drowsy | 드라우지 | 자꾸 잠들려고 하는 상태 | - | - | 69
+dry | 드라이 | 마름, 건조함 | - | - | 76
+dry weight | 드라이 웨이트 | 몸에 남는 물을 뺀 목표 몸무게 | - | - | 96
+Dx | 디엑스 | 진단 | Diagnosis | 다이아그노시스 | 11
+dysarthria | 디스아스리아 | 발음이 어눌함 | - | - | 91
+dysphagia | 디스페이지아 | 삼키기 어려움 | - | - | 73
+E4VTM6 | 이 포, 브이 티, 엠 식스 | 눈뜨기 4, 말하기는 관 때문에 못 잼, 움직임 6 | Eye 4, Verbal T, Motor 6 | 아이 포, 버벌 티, 모터 식스 | 59
+ear | 이어 | 귀 | - | - | 57
+ECG | 이씨지 | 심전도 (EKG라고도 해요) | Electrocardiogram | 일렉트로카디오그램 | 16 51 52
+edema | 에데마 (이디마) | 부종, 몸이 부음 | - | - | 98
+EDTA | 이디티에이 | 보라색 뚜껑 통에 든 항응고제 | - | - | 94
+EKG | 이케이지 | 심전도 (ECG와 같아요) | Elektrokardiogramm (독일어) | 엘렉트로카르디오그람 | 87
+endo | 엔도 | 신경치료 | Endodontic treatment | 엔도돈틱 트리트먼트 | 61
+EO gas | 이오 가스 | 가스로 하는 소독 | Ethylene Oxide gas | 에틸렌 옥사이드 가스 | 78
+epidural | 에피듀럴 | 무통주사 (경막외 마취) | Epidural anesthesia | 에피듀럴 애네스시지아 | 56
+ER | 이알 | 응급실 | Emergency Room | 이머전시 룸 | 7 51
+ETA | 이티에이 | 도착 예정 시간 | Estimated Time of Arrival | 에스티메이티드 타임 오브 어라이벌 | 69
+expire | 익스파이어 | 유효기간 | Expiration date | 엑스퍼레이션 데이트 | 78
+extubation | 엑스튜베이션 | 숨 쉬는 관을 빼기 | - | - | 59
+eye patch | 아이 패치 | 눈가리개 | - | - | 92
+F/C | 에프씨 (폴리 카테터) | 소변줄 | Foley catheter | 폴리 카테터 | 85 86
+f/u | 에프유 (팔로업) | 다시 확인하기 | Follow-Up | 팔로업 | 54 57 60 64
+fall | 폴 | 낙상, 넘어짐 | - | - | 79
+fall risk | 폴 리스크 | 넘어질 위험이 큼 | - | - | 74
+FAST | 패스트 | 뇌졸중 알아보는 법 (얼굴, 팔, 말, 시간) | Face, Arm, Speech, Time | 페이스, 암, 스피치, 타임 | 91
+fasting | 패스팅 | 공복, 아무것도 안 먹기 | - | - | 94
+feeding | 피딩 | 식사 돕기, 수유 | - | - | 73 92
+fever | 피버 | 열 | - | - | 53 57
+FHR | 에프에이치알 | 태아 심박수 (보통 110~160번) | Fetal Heart Rate | 피털 하트 레이트 | 56
+flu | 플루 | 독감 | Influenza | 인플루엔자 | 80
+foley | 폴리 | 소변줄 | Foley catheter | 폴리 카테터 | 53
+forceps | 포셉 | 집게, 겸자 | - | - | 78
+Fowler | 파울러 | 윗몸을 세워 앉은 자세 | Fowler's position | 파울러스 포지션 | 73
+full dilatation | 풀 딜러테이션 | 자궁 입구가 다 열림 (약 10센티) | - | - | 56
+fundus | 펀더스 | 안저, 눈 안쪽 바닥 | - | - | 66
+Fx | 에프엑스 | 골절 | Fracture | 프랙처 | 39 62
+G1P0 | 지 원 피 제로 | 임신 1번, 출산 0번 (첫 아기) | Gravida 1, Para 0 | 그래비다 원, 파라 제로 | 56
+GA | 지에이 | 전신마취 | General Anesthesia | 제너럴 애네스시지아 | 58
+gait training | 게이트 트레이닝 | 걷기 연습 | - | - | 70
+gauze count | 거즈 카운트 | 거즈 개수 세기 | - | - | 58
+GCS | 지씨에스 | 의식 상태 점수 | Glasgow Coma Scale | 글래스고 코마 스케일 | 59 63
+GD | 지디 | 일반 밥 | General Diet | 제너럴 다이어트 | 84
+GFS | 지에프에스 | 위내시경 | Gastrofiberscopy | 개스트로파이버스코피 | 64
+glove | 글러브 | 장갑 | - | - | 75
+gown | 가운 | 덧입는 보호 가운 | - | - | 75
+granulation | 그래뉼레이션 | 새살이 돋음 | - | - | 98
+gtt | 지티티 | 방울로 넣는 약 | guttae | 구타이 | 65
+HA | 에이치에이 | 두통 | Headache | 헤데이크 | 44 89
+hand hygiene | 핸드 하이진 | 손 위생, 손 씻기 | - | - | 75
+handover | 핸드오버 | 환자를 넘겨주며 설명하기 | - | - | 69
+HD | 에이치디 | 입원 며칠째 | Hospital Day | 호스피털 데이 | 88
+HD | 에이치디 | 혈액투석 | Hemodialysis | 히모다이알리시스 | 24 96
+head | 헤드 | 아기 머리 | - | - | 56
+hemolysis | 히몰리시스 | 용혈, 피 세포가 깨짐 | - | - | 94
+home med | 홈 메드 | 집에서 먹는 약 | Home medication | 홈 메디케이션 | 60
+HR | 에이치알 | 심박수 | Heart Rate | 하트 레이트 | 26 51
+hs | 에이치에스 | 자기 전 | hora somni | 호라 솜니 | 31 65 82
+HTN | 에이치티엔 | 고혈압 | Hypertension | 하이퍼텐션 | 53 80 90
+Hx | 에이치엑스 | 병력, 지난 병 | History | 히스토리 | 39
+hydration | 하이드레이션 | 물을 충분히 마시기 | - | - | 57
+hypo | 하이포 | 저혈당 | Hypoglycemia | 하이포글라이시미아 | 55
+I/O | 아이오 | 섭취량과 배설량 | Intake / Output | 인테이크 / 아웃풋 | 17 53 85 90
+ICH | 아이씨에이치 | 머릿속 출혈 | Intracranial Hemorrhage | 인트라크레이니얼 헤머리지 | 63 91
+ICU | 아이씨유 | 중환자실 | Intensive Care Unit | 인텐시브 케어 유닛 | 6
+ID | 아이디 | 피내주사 (피부 속에 얕게) | Intradermal | 인트라더멀 | 83
+IM | 아이엠 | 근육주사 | Intramuscular | 인트라머스큘러 | 18 83
+imp | 임프 | 이 모양 본뜨기 | Impression | 임프레션 | 61
+incision | 인시전 | 절개, 피부를 여는 것 | - | - | 58
+independent | 인디펜던트 | 도움 없이 혼자 할 수 있음 | - | - | 70
+injection | 인젝션 | 목 등이 빨갛게 충혈됨 (원래 뜻은 주사) | - | - | 57
+insomnia | 인섬니아 | 잠이 안 옴, 불면 | - | - | 79
+intake | 인테이크 | 먹고 마신 양 | - | - | 73
+IOP | 아이오피 | 안압, 눈 속의 압력 | Intraocular Pressure | 인트라오큘러 프레셔 | 66
+isolation | 아이솔레이션 | 격리 | - | - | 75
+itching | 이칭 | 가려움 | - | - | 67
+IV | 아이브이 | 정맥주사 | Intravenous | 인트라비너스 | 9 51 52 54 83
+IV line | 아이브이 라인 | 수액 줄 | - | - | 74 86
+IV site | 아이브이 사이트 | 수액 바늘이 꽂힌 자리 | - | - | 76
+jaundice | 존디스 | 황달 | - | - | 92
+K | 케이 (포타슘) | 칼륨 | Potassium | 포타슘 | 94 96
+keep | 킵 | 그대로 이어서 하기 | - | - | 53
+L-tube | 엘 튜브 | 콧줄 (비위관) | Levin tube | 레빈 튜브 | 36
+lab | 랩 | 피검사 같은 검사 결과 | Laboratory | 래버러토리 | 52 74 87
+label | 라벨 | 이름표 스티커 | - | - | 74
+labor | 레이버 | 진통, 분만 과정 | - | - | 56
+lac | 랙 | 찢어진 상처 | Laceration | 래서레이션 | 63
+lap chole | 랩 콜레 | 복강경 쓸개 제거 수술 | Laparoscopic Cholecystectomy | 래퍼러스코픽 콜레시스텍토미 | 52
+LD | 엘디 | 미음처럼 마시는 식사 | Liquid Diet | 리퀴드 다이어트 | 84
+LDL | 엘디엘 | 나쁜 콜레스테롤 | Low-Density Lipoprotein | 로 덴시티 라이포프로틴 | 64
+lens | 렌즈 | 수정체, 눈 속의 렌즈 | - | - | 66
+LFT | 엘에프티 | 간 기능 검사 | Liver Function Test | 리버 펑션 테스트 | 87
+linen | 리넨 | 침대보, 이불, 환자복 | - | - | 75
+LOC | 엘오씨 | 의식을 잃음 | Loss Of Consciousness | 로스 오브 컨셔스니스 | 63 89
+lotion | 로션 | 로션 | - | - | 76
+Lt. | 레프트 | 왼쪽 | Left | 레프트 | 72
+marking | 마킹 | 펜으로 표시하기 | - | - | 52
+meconium | 미코니엄 | 태변, 아기의 첫 대변 | - | - | 92
+mental | 멘탈 | 의식 상태 | Mental status | 멘탈 스테이터스 | 55 69
+mess | 메스 | 수술칼 | Messer (독일어) | 메서 | 58
+MI | 엠아이 | 심근경색 | Myocardial Infarction | 마이오카디얼 인팍션 | 51
+mild fever | 마일드 피버 | 미열 | - | - | 71
+MMT | 엠엠티 | 근육 힘 검사 (0~5점) | Manual Muscle Test | 매뉴얼 머슬 테스트 | 70
+MN | 엠엔 (미드나이트) | 밤 12시, 자정 | Midnight | 미드나이트 | 52
+Moro reflex | 모로 리플렉스 | 놀라면 팔을 벌려 안는 반사 | - | - | 92
+MRI | 엠알아이 | 자기공명영상 | Magnetic Resonance Imaging | 마그네틱 레조넌스 이미징 | 10
+mydriatics | 미드리애틱스 | 눈동자를 키우는 안약 (산동제) | - | - | 66
+N duty | 나이트 듀티 | 밤 근무 | Night duty | 나이트 듀티 | 63
+N/S | 엔에스 (노멀 셀라인) | 생리식염수 | Normal Saline | 노멀 셀라인 | 28
+N/V | 엔브이 | 메스꺼움과 구토 | Nausea / Vomiting | 노시아 / 보미팅 | 43 89 97
+NA | 엔에이 | 간호조무사 | Nursing Assistant | 너싱 어시스턴트 | 90
+name band | 네임 밴드 | 환자 이름 팔찌 | - | - | 87
+nasal spray | 네이절 스프레이 | 코에 뿌리는 약 | - | - | 68
+NB | 엔비 | 신생아 | Newborn | 뉴본 | 92
+new patient | 뉴 페이션트 | 처음 오신 환자 | - | - | 80
+normal | 노멀 | 정상 | - | - | 63 66
+notify | 노티파이 (노티) | 의사에게 알리다 | - | - | 51 53 55 69 71 89 94
+NPO | 엔피오 | 금식 | nil per os | 닐 페르 오스 | 1 23 52 60 64 71 84 87 93 100
+NR | 엔알 | 신생아실 | Nursery | 너서리 | 56
+NRS | 엔알에스 | 통증 점수 (0~10점) | Numeric Rating Scale | 뉴메릭 레이팅 스케일 | 27 53
+NSAID | 엔세이드 | 소염진통제 | Non-Steroidal Anti-Inflammatory Drug | 논스테로이달 안티인플래머토리 드러그 | 62
+NSVD | 엔에스브이디 | 자연분만 | Normal Spontaneous Vaginal Delivery | 노멀 스폰테이니어스 배지널 딜리버리 | 56
+O2 | 오투 | 산소 | Oxygen | 옥시전 | 77
+O2 2L | 오투 이 리터 | 산소를 1분에 2리터씩 | Oxygen 2 Liters | 옥시전 투 리터스 | 54
+obey | 오베이 | 시키는 대로 움직임 | Obey command | 오베이 커맨드 | 59
+OD | 오디 | 오른쪽 눈 | oculus dexter | 오쿨루스 덱스테르 | 66
+off | 오프 | 쉬는 날 | - | - | 63
+oint | 오인트먼트 | 연고 | Ointment | 오인트먼트 | 65
+onset | 온셋 | 증상이 시작된 때 | - | - | 91
+OP | 오피 | 수술 | Operation | 오퍼레이션 | 8 77 88
+OP site | 오피 사이트 | 수술할 부위 | Operation site | 오퍼레이션 사이트 | 52
+OPD | 오피디 | 외래 (입원하지 않고 진료) | Outpatient Department | 아웃페이션트 디파트먼트 | 60 80 100
+OR | 오알 | 수술실 | Operating Room | 오퍼레이팅 룸 | 8
+oral care | 오럴 케어 | 입안 닦아 드리기 | - | - | 73
+OS | 오에스 | 왼쪽 눈 | oculus sinister | 오쿨루스 시니스테르 | 66
+OS | 오에스 | 정형외과 | Orthopedic Surgery | 오소피딕 서저리 | 49
+OT | 오티 | 작업치료 | Occupational Therapy | 오큐페이셔널 세러피 | 30
+OTC | 오티씨 | 처방전 없이 사는 약 | Over-The-Counter | 오버 더 카운터 | 65
+pain | 페인 | 통증 | - | - | 79
+PaO2 | 피에이오투 | 동맥 피 속의 산소 압력 | - | - | 59
+PC | 피씨 | 식사 후 | post cibum | 포스트 시붐 | 21 60 82
+PCI | 피씨아이 | 막힌 심장 혈관을 뚫는 시술 | Percutaneous Coronary Intervention | 퍼큐테이니어스 코로너리 인터벤션 | 51
+penicillin | 페니실린 | 페니실린 (항생제의 한 종류) | - | - | 52
+perineal care | 페리니얼 케어 | 회음부 씻어 드리기 | - | - | 76
+phototherapy | 포토세러피 | 광선치료 (빛으로 황달 치료) | - | - | 92
+pillow | 필로 | 베개 | - | - | 72
+pneumonia | 뉴모니아 | 폐렴 | - | - | 54
+PNS view | 피엔에스 뷰 | 코 옆 빈 공간을 찍는 엑스레이 | Paranasal Sinus view | 패러네이절 사이너스 뷰 | 68
+PO | 피오 | 입으로, 먹는 약 | per os | 페르 오스 | 23 54 55 58 83
+POD | 피오디 | 수술하고 며칠째 | Post-Operative Day | 포스트 오퍼러티브 데이 | 88 90
+POD 1 | 피오디 원 | 수술하고 1일째 | Post-Operative Day 1 | 포스트 오퍼러티브 데이 원 | 53
+polyp | 폴립 | 용종, 작은 혹 | - | - | 64
+position change | 포지션 체인지 | 자세 바꾸기 | - | - | 72
+PPE | 피피이 | 보호구 (장갑, 가운, 마스크 등) | Personal Protective Equipment | 퍼스널 프로텍티브 이큅먼트 | 75
+PR | 피알 | 맥박수 | Pulse Rate | 펄스 레이트 | 81
+PR | 피알 | 암이 많이 줄어듦 (부분 반응) | Partial Response | 파셜 리스폰스 | 97
+pre-op | 프리옵 | 수술 전 | Pre-operative | 프리오퍼러티브 | 52
+preceptor | 프리셉터 | 신규를 가르치는 선배 간호사 | - | - | 99
+privacy | 프라이버시 | 사생활, 몸 가려 드리기 | - | - | 76
+PRN | 피알엔 | 필요할 때 | pro re nata | 프로 레 나타 | 31 53 80 82 98 99
+PROM | 피롬 (피알오엠) | 치료사가 관절을 움직여 주기 | Passive Range Of Motion | 패시브 레인지 오브 모션 | 70
+prone | 프론 | 엎드린 자세 | - | - | 93
+PT | 피티 | 물리치료 | Physical Therapy | 피지컬 세러피 | 30
+PT | 피티 | 피가 굳는 시간 검사 | Prothrombin Time | 프로트롬빈 타임 | 52
+pulp | 펄프 | 이 속의 신경과 혈관 | - | - | 61
+pulse | 펄스 | 맥박 | - | - | 98
+QD | 큐디 | 하루 한 번 | quaque die | 콰퀘 디에 | 82
+QID | 큐아이디 | 하루 네 번 | quater in die | 콰테르 인 디에 | 22 82
+R/O | 알오 (룰 아웃) | ~가 아닌지 확인하기 | Rule Out | 룰 아웃 | 63
+rash | 래시 | 발진, 피부에 돋은 것 | - | - | 67
+recheck | 리체크 | 다시 재기 | - | - | 55 71 80
+redness | 레드니스 | 피부가 붉어짐 | - | - | 72
+regular | 레귤러 | 고르고 규칙적임 | - | - | 98
+restraint | 리스트레인트 | 억제대, 몸을 묶는 도구 | - | - | 95
+rhinorrhea | 라이노리아 | 콧물 | - | - | 68
+RICE | 라이스 | 쉬기, 얼음찜질, 붕대 감기, 올리기 | Rest, Ice, Compression, Elevation | 레스트, 아이스, 컴프레션, 엘리베이션 | 62
+RN | 알엔 | 간호사 | Registered Nurse | 레지스터드 너스 | 50 99
+ROM | 알오엠 (롬) | 관절 운동 범위 | Range Of Motion | 레인지 오브 모션 | 42
+ROSC | 로스크 | 심장이 다시 스스로 뜀 | Return Of Spontaneous Circulation | 리턴 오브 스폰테이니어스 서큘레이션 | 69
+rounding | 라운딩 | 병실을 돌며 살피기 | - | - | 79
+route | 루트 | 약을 넣는 길 (먹기, 주사 등) | - | - | 83
+RR | 알알 | 호흡수 | Respiratory Rate | 레스퍼러토리 레이트 | 34 81
+RR | 알알 | 회복실 | Recovery Room | 리커버리 룸 | 58
+Rt. | 라이트 | 오른쪽 (왼쪽은 Lt.) | Right | 라이트 | 62 91
+Rx | 알엑스 | 처방 | Prescription | 프리스크립션 | 11 65
+S/C | 에스씨 (스트레처 카) | 누워서 가는 이동침대 | Stretcher Car | 스트레처 카 | 86
+S/E | 에스이 | 대변검사 | Stool Examination | 스툴 이그재미네이션 | 87
+S/O | 에스오 (스티치 아웃) | 실밥 뽑기 | Stitch Out | 스티치 아웃 | 60
+sacrum | 세이크럼 | 엉치뼈, 꼬리뼈 바로 위 | - | - | 72
+sample | 샘플 | 검체 (검사할 피나 소변) | - | - | 94
+SC | 에스씨 | 피하주사 | Subcutaneous | 서브큐테이니어스 | 33 83
+scale | 스케일 | 체중계 | - | - | 79
+scaling | 스케일링 | 스케일링, 치석 없애기 | - | - | 61
+scratch | 스크래치 | 긁기 | - | - | 67
+SD | 에스디 | 죽처럼 부드러운 식사 | Soft Diet | 소프트 다이어트 | 54 84 90
+seizure | 시저 | 경련, 발작 | - | - | 89
+self | 셀프 | 스스로 숨쉬기 | Self respiration | 셀프 레스퍼레이션 | 59
+septum | 셉텀 | 코 가운데 벽 (비중격) | Nasal septum | 네이절 셉텀 | 68
+shampoo | 샴푸 | 머리 감겨 드리기 | - | - | 76
+sheet | 시트 | 침대보 | - | - | 72
+side rail | 사이드 레일 | 침대 난간 | - | - | 77 86
+sinusitis | 사이너사이티스 | 축농증 (부비동염) | - | - | 68
+skin | 스킨 | 피부 | - | - | 76
+SL | 에스엘 | 혀 밑에 넣어 녹이는 약 | Sublingual | 서브링구얼 | 83
+sneezing | 스니징 | 재채기 | - | - | 68
+SOAP | 소프 | 네 칸으로 나눠 쓰는 기록 | Subjective, Objective, Assessment, Plan | 서브젝티브, 오브젝티브, 어세스먼트, 플랜 | 48
+SOB | 에스오비 | 숨참, 호흡곤란 | Shortness Of Breath | 쇼트니스 오브 브레스 | 14 89
+sono | 소노 | 초음파 검사 | Sonography | 소노그래피 | 87
+SOW | 에스오더블유 | 물만 조금씩 마시기 | Sips Of Water | 십스 오브 워터 | 84
+specimen | 스페시먼 | 검사할 소변 대변 피 (검체) | - | - | 74
+splint | 스플린트 | 부목 | - | - | 62
+SpO2 | 에스피오투 | 산소포화도 | Oxygen Saturation | 옥시전 새추레이션 | 35 54 81
+sprain | 스프레인 | 삠, 염좌 | - | - | 62
+sputum | 스퓨텀 | 가래 | - | - | 54
+ST elevation | 에스티 엘리베이션 | 심전도 선이 올라간 위험 신호 | - | - | 51
+stable | 스테이블 | 안정된 상태 | - | - | 55 60
+stage 1 | 스테이지 원 | 1단계 (붉지만 벗겨지지 않음) | - | - | 72
+STAT | 스탯 | 지금 바로 | statim | 스타팀 | 32 51 99
+stool | 스툴 | 대변 | - | - | 74
+suction | 석션 | 피나 가래를 빨아내기 | - | - | 58 59
+sundowning | 선다우닝 | 해 질 무렵 더 혼란스러워짐 | - | - | 95
+supine | 수파인 | 바로 누운 자세 | - | - | 93
+suture | 수처 | 꿰매기, 봉합 | - | - | 58 63
+swelling | 스웰링 | 부기, 부어오름 | - | - | 62 79
+syr | 시럽 | 시럽, 물약 | Syrup | 시럽 | 65
+TA | 티에이 | 교통사고 | Traffic Accident | 트래픽 액시던트 | 62
+tab | 탭 | 알약 | Tablet | 태블릿 | 65
+Td | 티디 | 파상풍 예방주사 | Tetanus, diphtheria | 테타너스, 디프시리아 | 63
+TG | 티지 | 중성지방 | Triglyceride | 트라이글리세라이드 | 94
+thickener | 시크너 | 음식을 걸쭉하게 하는 가루 | - | - | 73
+thrill | 스릴 | 혈관을 만질 때 느껴지는 떨림 | - | - | 96
+throat | 스로트 | 목 안, 목구멍 | - | - | 57
+TID | 티아이디 | 하루 세 번 | ter in die | 테르 인 디에 | 22 60 82
+time out | 타임아웃 | 수술 직전에 모두 멈추고 확인하기 | - | - | 58
+toothache | 투스에이크 | 치통 | - | - | 61
+tPA | 티피에이 | 막힌 피떡을 녹이는 약 | tissue Plasminogen Activator | 티슈 플라스미노겐 액티베이터 | 91
+transfer | 트랜스퍼 | 환자분 옮기기 | - | - | 74
+turbinate | 터비네이트 | 콧속 양옆의 살 (비갑개) | - | - | 68
+Tx | 티엑스 | 치료 | Treatment | 트리트먼트 | 11 95
+U/A | 유에이 | 소변검사 | Urinalysis | 유리낼리시스 | 37 74 87
+U/O | 유오 (유린 아웃풋) | 소변량 | Urine Output | 유린 아웃풋 | 73 79 85
+URI | 유알아이 | 감기 (상기도 감염) | Upper Respiratory Infection | 어퍼 레스퍼러토리 인펙션 | 57
+urticaria | 어티케리아 | 두드러기 | - | - | 67
+V/A | 브이에이 | 시력 | Visual Acuity | 비주얼 어큐이티 | 66
+V/S | 브이에스 (바이탈) | 활력징후 (혈압 맥박 호흡 체온) | Vital Signs | 바이탈 사인 | 2 51 60 71 77 81 98
+vaccine | 백신 | 예방접종 약 | - | - | 80
+vent | 벤트 | 인공호흡기 | Ventilator | 벤틸레이터 | 59
+W/C | 더블유씨 (휠체어) | 휠체어 | Wheelchair | 휠체어 | 47 74 86 90 100
+walker | 워커 | 보행기 | - | - | 70
+waste | 웨이스트 | 의료폐기물 | Medical waste | 메디컬 웨이스트 | 75
+weakness | 위크니스 | 힘이 빠짐 | - | - | 91
+wean | 윈 | 천천히 줄이다 | - | - | 54
+weaning | 위닝 | 인공호흡기 도움을 천천히 줄이기 | - | - | 59
+wound | 운드 | 상처 | - | - | 60 98
+wrist band | 리스트 밴드 | 환자 이름 팔찌 | - | - | 74
+X-ray | 엑스레이 | 엑스레이 | - | - | 61 62

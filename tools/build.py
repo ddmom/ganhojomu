@@ -82,7 +82,9 @@ for x in rows('episodes.txt'):
     else:
         n, t, k = cells(x, 3)
         comics.append({'n': int(n), 'part': len(parts) - 1, 't': t, 'k': k})
-terms = [[t, m, '' if f == '-' else f, list(map(int, e.split()))] for t, m, f, e in (cells(x, 4) for x in rows('terms.txt'))]
+# [용어, 독음, 뜻, 원말, 원말 독음, 나오는 화]
+terms = [[t, r, m, '' if f == '-' else f, '' if fr == '-' else fr, list(map(int, e.split()))] for t, r, m, f, fr, e in (cells(x, 6) for x in rows('terms.txt'))]
+assert all(bool(t[3]) == bool(t[4]) for t in terms), '원말에 독음이 없습니다'
 cquiz, seq = [], {}
 for x in rows('quiz.txt'):
     ep, q, *opts, why = cells(x, 7)
@@ -92,8 +94,8 @@ for x in rows('quiz.txt'):
     o = sorted(opts, key=lambda v: hashlib.md5((q + v).encode()).hexdigest())
     assert len(set(opts)) == 4, x
     cquiz.append({'n': 1000 + ep * 10 + k, 'ep': ep, 'k': k, 'q': q, 'o': o, 'a': o.index(opts[0]) + 1, 'e': why})
-assert [c['n'] for c in comics] == list(range(1, 81)) and seq == {n: 2 for n in range(1, 81)}
-assert {e for t in terms for e in t[3]} == set(range(1, 81))
+assert [c['n'] for c in comics] == list(range(1, 101)) and seq == {n: 2 for n in range(1, 101)}
+assert {e for t in terms for e in t[5]} == set(range(1, 101))
 
 dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
 (ROOT / 'assets/data.js').write_text(
