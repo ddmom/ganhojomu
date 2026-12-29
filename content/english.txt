@@ -1,0 +1,68 @@
+# 필기노트에 나오는 영어의 독음
+# 표기 | 독음 | 뜻 | 원말 | 원말 독음 | 나오는 교시만(없으면 -) | 본문에도 표시(o) 또는 목록만(-)
+NPO | 엔피오 | 금식 | nil per os | 닐 페르 오스 | - | o
+PO | 피오 | 입으로 먹기 | per os | 페르 오스 | - | o
+IV | 아이브이 | 정맥주사 | Intravenous | 인트라비너스 | - | o
+SC | 에스씨 | 피하주사 | Subcutaneous | 서브큐테이니어스 | - | o
+IM | 아이엠 | 근육주사 | Intramuscular | 인트라머스큘러 | - | o
+PR | 피알 | 항문으로 넣기 | per rectum | 페르 렉툼 | 07 | o
+BT | 비티 | 이 노트에서는 혈당검사 | blood sugar test | 블러드 슈거 테스트 | 07 | o
+blood sugar test | 블러드 슈거 테스트 | 혈당검사 | - | - | - | o
+BT | 비티 | 체온 | Body Temperature | 바디 템퍼러처 | 10 | o
+EMR | 이엠알 | 전자의무기록 | Electronic Medical Record | 일렉트로닉 메디컬 레코드 | - | o
+error | 에러 | 틀림 (기록을 고칠 때 씀) | - | - | - | o
+ID | 아이디 | 사용자 이름 | Identification | 아이덴티피케이션 | 10 | o
+D-O-N | 디오엔 | 낮 근무, 쉬는 날, 밤 근무 | Day, Off, Night | 데이, 오프, 나이트 | - | o
+cuff | 커프 | 혈압 잴 때 팔에 감는 띠 | - | - | - | -
+care | 케어 | 돌봄 | - | - | - | -
+well-being | 웰빙 | 안녕, 잘 지냄 | - | - | - | o
+HP2030 | 에이치피 이공삼공 | 국민건강증진종합계획 | Health Plan 2030 | 헬스 플랜 이공삼공 | - | o
+WHO | 더블유에이치오 | 세계보건기구 | World Health Organization | 월드 헬스 오거니제이션 | - | o
+OECD | 오이시디 | 경제협력개발기구 | Organisation for Economic Co-operation and Development | 오거니제이션 포 이코노믹 코오퍼레이션 앤드 디벨롭먼트 | - | o
+UN | 유엔 | 국제연합 | United Nations | 유나이티드 네이션스 | - | o
+CNN | 씨엔엔 | 미국 뉴스 방송 | Cable News Network | 케이블 뉴스 네트워크 | - | o
+AI | 에이아이 | 인공지능 | Artificial Intelligence | 아티피셜 인텔리전스 | - | o
+SNS | 에스엔에스 | 누리소통망 | Social Networking Service | 소셜 네트워킹 서비스 | - | o
+TV | 티브이 | 텔레비전 | Television | 텔레비전 | - | o
+ADHD | 에이디에이치디 | 주의력결핍 과잉행동장애 | Attention-Deficit/Hyperactivity Disorder | 어텐션 데피싯 하이퍼액티비티 디스오더 | - | o
+Breastfeeding | 브레스트피딩 | 모유 수유 | - | - | - | o
+growth | 그로스 | 성장 | - | - | - | o
+development | 디벨롭먼트 | 발달 | - | - | - | o
+maturation | 매추레이션 | 성숙 | - | - | - | o
+learning | 러닝 | 학습 | - | - | - | o
+adaptation | 어댑테이션 | 적응 | - | - | - | o
+cephalocaudal | 세팔로카우달 | 머리에서 발 쪽으로 | - | - | - | -
+id | 이드 | 원초아 | - | - | - | o
+ego | 이고 (에고) | 자아 | - | - | - | o
+superego | 슈퍼이고 (슈퍼에고) | 초자아 | - | - | - | o
+Erikson | 에릭슨 | 심리사회 발달 이론을 만든 사람 | - | - | - | -
+Piaget | 피아제 | 인지발달 이론을 만든 사람 | - | - | - | -
+Freud | 프로이트 | 심리성적 이론을 만든 사람 | - | - | - | -
+Kohlberg | 콜버그 | 도덕발달 이론을 만든 사람 | - | - | - | -
+Duvall | 뒤발 | 가족발달 단계를 만든 사람 | - | - | - | -
+X-ray | 엑스레이 | 방사선 촬영 | - | - | - | o
+Rh | 알에이치 | 혈액형을 나누는 기준 | Rhesus | 리서스 | - | o
+pH | 피에이치 | 산성, 알칼리성 정도 | - | - | - | o
+X | 엑스 | 여성을 정하는 성염색체 | - | - | 16 17 | -
+Y | 와이 | 남성을 정하는 성염색체 | - | - | 16 17 | -
+RPT | 알피티 | 호흡, 맥박, 체온 재는 순서 | Respiration, Pulse, Temperature | 레스퍼레이션, 펄스, 템퍼러처 | - | o
+R·P·T | 알, 피, 티 | 호흡, 맥박, 체온 재는 순서 | Respiration, Pulse, Temperature | 레스퍼레이션, 펄스, 템퍼러처 | - | o
+AgNO₃ | 에이지엔오쓰리 | 질산은 | Silver nitrate | 실버 나이트레이트 | - | o
+비타민 C | 비타민 씨 | 비타민의 한 종류 | - | - | - | -
+비타민 D | 비타민 디 | 칼슘 흡수를 돕는 비타민 | - | - | - | -
+비타민 K | 비타민 케이 | 피가 굳는 것을 돕는 비타민 | - | - | - | -
+NO | 노 | 아니다 | - | - | - | -
+OK | 오케이 | 괜찮음 | - | - | - | -
+Tip | 팁 | 도움말 | - | - | - | -
+vs | 버서스 | 견주어 봄 | versus | 버서스 | - | -
+mmHg | 밀리미터 에이치지 (수은주밀리미터) | 혈압 단위 | millimeters of mercury | 밀리미터스 오브 머큐리 | - | -
+dB | 데시벨 | 소리 크기 단위 | decibel | 데시벨 | - | -
+℃ | 섭씨 도 | 온도 단위 | Celsius | 셀시어스 | - | -
+mL | 밀리리터 | 부피 단위 | milliliter | 밀리리터 | - | -
+cc | 씨씨 | 부피 단위 (1cc = 1mL) | cubic centimeter | 큐빅 센티미터 | - | -
+kg | 킬로그램 | 무게 단위 | kilogram | 킬로그램 | - | -
+g | 그램 | 무게 단위 | gram | 그램 | - | -
+mg | 밀리그램 | 무게 단위 (1000mg = 1g) | milligram | 밀리그램 | - | -
+km | 킬로미터 | 길이 단위 | kilometer | 킬로미터 | - | -
+cm | 센티미터 | 길이 단위 | centimeter | 센티미터 | - | -
+h | 아워 (시간) | 시간 단위 | hour | 아워 | 21 | -

@@ -2,7 +2,12 @@
 const $ = (s, r = document) => r.querySelector(s), main = $('#main');
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 // 별표와 [불명확] 표시를 꾸며 줍니다.
-const rich = s => esc(s)
+// 노트 본문의 영어 옆 독음. 한 단원에서 처음 나올 때만 붙입니다.
+let rd = null;
+const RX = w => new RegExp(`(?<![A-Za-z])(?:${w})(?![A-Za-z])`, 'g');
+const rdFor = n => { const l = n.en.filter(e => e[5]).sort((a, b) => b[0].length - a[0].length); return l.length ? { re: RX(l.map(e => e[0]).join('|')), m: Object.fromEntries(l.map(e => [e[0], e[1].replace(/ \(.*/, '')])), seen: new Set() } : null; };
+const addRead = s => rd ? s.replace(rd.re, w => rd.seen.has(w) ? w : (rd.seen.add(w), `${w}<i class="rd">${rd.m[w]}</i>`)) : s;
+const rich = s => addRead(esc(s))
   .replace(/★+/g, m => `<span class="star" title="강사가 별표한 곳">${m}</span>`)
   .replace(/\[[^\]]*(?:불명확|불확실)[^\]]*\]/g, m => `<span class="unc" title="녹음에서 확실히 들리지 않은 부분">${m.slice(1, -1)}</span>`);
 
@@ -55,7 +60,9 @@ function home() {
 const READ = Object.fromEntries(TERMS.map(t => [t[0], t[1].replace(/ \(.*\)$/, '')]));
 const withRead = s => s.replace(/[A-Za-z][A-Za-z0-9/-]*/g, w => READ[w] ? `${w}(${READ[w]})` : w);
 const RE_TERM = new RegExp(`(?<![A-Za-z0-9/])(?:${Object.keys(READ).filter(t => /^[A-Za-z]/.test(t)).sort((a, b) => b.length - a.length).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![A-Za-z0-9/])`, 'g');
-const readLine = q => { const l = [...new Set([q.q, ...q.o, q.e].join(' ').match(RE_TERM) || [])]; return q.ep && l.length ? `<p class="say"><b>읽는 법</b>${l.map(t => `<span>${esc(t)} <i>${esc(READ[t])}</i></span>`).join('')}</p>` : ''; };
+const say = l => `<p class="say"><b>읽는 법</b>${l.map(([t, r]) => `<span>${esc(t)} <i>${esc(r)}</i></span>`).join('')}</p>`;
+const readLine = q => { const l = [...new Set([q.q, ...q.o, q.e].join(' ').match(RE_TERM) || [])]; if (!q.ep) { const t = [q.q, ...q.o, q.e].join(' '), e = noteOf(q).en.filter(x => RX(x[0]).test(t)); return e.length ? say(e.map(x => [x[0], x[1]])) : ''; }
+  return l.length ? say(l.map(t => [t, READ[t]])) : ''; };
 const pad = n => String(n).padStart(2, '0');
 const readBtn = () => `<a class="btn pri in" href="#/comic/${st.ep || 1}">${st.ep ? `${st.ep}화 이어 보기` : '1화부터 보기'}</a>`;
 function band() {
@@ -110,13 +117,18 @@ function note(id, view, sec) {
   const i = NOTES.indexOf(n), prev = NOTES[i - 1], next = NOTES[i + 1], q = qs(n), orig = view === 'original';
   const nums = Array.from({ length: n.pages[1] - n.pages[0] + 1 }, (_, k) => n.pages[0] + k);
   const quizBtn = q.length ? `<a class="btn pri in" href="#/quiz/${id}">이 교시 ${q.length}문항 풀기</a>` : '<span class="mute small">이 교시는 퀴즈 문항이 없습니다.</span>';
+  const en = n.en.length ? `<section class="sec" id="en"><h2>이 교시에 나온 영어 읽기</h2>${termList(n.en)}</section>` : '';
+  rd = null;
+  const body = orig ? '' : n.sections.map((s, k) => { rd = rdFor(n); return `<section class="sec" id="s${k}"><h2>${esc(s.t).replace(/★+/g, '<span class="star">$&</span>')}</h2>${s.sub ? `<p class="sub">${rich(s.sub)}</p>` : ''}${s.b.map(([t, b]) => R[t](b)).join('')}</section>`; }).join('');
+  rd = rdFor(n); const core = rich(n.core); rd = rdFor(n);
+  const chk = n.check.map(([a, b]) => `<div><dt>${rich(a)}</dt><dd>${rich(b)}</dd></div>`).join(''); rd = null;
   main.innerHTML = `<article class="note ${n.subject}"><header class="nh"><p class="k">${n.subject} ${n.period}교시, ${day(n.date)}</p><h1>${esc(n.title)}</h1>
       <div class="row"><div class="seg" role="group" aria-label="보기 방식"><button data-v="" aria-pressed="${!orig}">읽기</button><button data-v="original" aria-pressed="${orig}">원본 노트</button></div></div>
-      ${orig ? '' : `<div class="core"><b>이 시간 한 줄 핵심</b>${rich(n.core)}</div>`}</header>
+      ${orig ? '' : `<div class="core"><b>이 시간 한 줄 핵심</b>${core}</div>`}</header>
     ${orig ? `<div class="pages">${nums.map(p => `<figure><a href="assets/pages/${String(p).padStart(2, '0')}.webp" target="_blank" rel="noopener"><img loading="lazy" width="1240" height="1754" src="assets/pages/${String(p).padStart(2, '0')}.webp" alt="필기노트 합본 ${p}쪽"></a><figcaption>합본 ${p}쪽. 누르면 크게 볼 수 있어요.</figcaption></figure>`).join('')}<div class="end">${quizBtn}</div></div>`
-    : `<div>${n.sections.map((s, k) => `<section class="sec" id="s${k}"><h2>${rich(s.t)}</h2>${s.sub ? `<p class="sub">${rich(s.sub)}</p>` : ''}${s.b.map(([t, b]) => R[t](b)).join('')}</section>`).join('')}
-      <section class="check" id="check"><h2>시험 직전 30초 체크</h2><dl>${n.check.map(([a, b]) => `<div><dt>${rich(a)}</dt><dd>${rich(b)}</dd></div>`).join('')}</dl></section><div class="end">${quizBtn}</div></div>`}
-    ${orig ? '' : `<nav class="toc" aria-label="이 노트의 단원"><b>단원</b>${n.sections.map((s, k) => `<a href="#/note/${id}/s${k}">${esc(s.t)}</a>`).join('')}<a href="#/note/${id}/check">시험 직전 30초 체크</a></nav>`}
+    : `<div>${body}${en}
+      <section class="check" id="check"><h2>시험 직전 30초 체크</h2><dl>${chk}</dl></section><div class="end">${quizBtn}</div></div>`}
+    ${orig ? '' : `<nav class="toc" aria-label="이 노트의 단원"><b>단원</b>${n.sections.map((s, k) => `<a href="#/note/${id}/s${k}">${esc(s.t)}</a>`).join('')}${en ? `<a href="#/note/${id}/en">영어 읽기</a>` : ''}<a href="#/note/${id}/check">시험 직전 30초 체크</a></nav>`}
     <nav class="pn" aria-label="이전·다음 교시">${prev ? `<a href="#/note/${prev.id}"><small>이전</small>${prev.subject} ${prev.period}교시</a>` : ''}${next ? `<a href="#/note/${next.id}"><small>다음</small>${next.subject} ${next.period}교시</a>` : ''}</nav></article>`;
   main.querySelectorAll('.seg button').forEach(b => b.onclick = () => { location.hash = `#/note/${id}${b.dataset.v ? '/' + b.dataset.v : ''}`; });
   if (sec) { const el = document.getElementById(sec); if (el) el.scrollIntoView(); }
@@ -163,7 +175,7 @@ function choose(c) {
   save(); ask();
 }
 function go() { if (run.i < run.list.length - 1) { run.i++; ask(true); } else result(); }
-const wrongItem = (q, c) => { const n = src(q); return `<div class="wrong ${n.cls}"><h2 class="q"><small>${n.no}</small>${esc(q.q)}</h2>${c && c !== q.a ? `<p class="y">내 답 ${c}번. ${esc(q.o[c - 1])}</p>` : ''}<p class="a">정답 ${q.a}번. ${esc(q.o[q.a - 1])}</p><p>${rich(q.e)}</p></div>`; };
+const wrongItem = (q, c) => { const n = src(q); return `<div class="wrong ${n.cls}"><h2 class="q"><small>${n.no}</small>${esc(q.q)}</h2>${c && c !== q.a ? `<p class="y">내 답 ${c}번. ${esc(q.o[c - 1])}</p>` : ''}<p class="a">정답 ${q.a}번. ${esc(q.o[q.a - 1])}</p><p>${rich(q.e)}</p>${readLine(q)}</div>`; };
 function result() {
   const done = run.list.filter(q => run.got[q.n]), bad = done.filter(q => run.got[q.n] !== q.a), ok = done.length - bad.length, r = run, skip = r.list.length - done.length;
   run = null;
@@ -180,7 +192,7 @@ function review() {
 /* ---------- 검색 ---------- */
 const flat = x => Array.isArray(x) ? x.map(flat).join(' · ') : x;
 const INDEX = [
-  ...NOTES.flatMap(n => [{ s: n.subject, h: `#/note/${n.id}`, k: `${n.subject} ${n.period}교시 노트`, t: n.title, x: n.core },
+  ...NOTES.flatMap(n => [{ s: n.subject, h: `#/note/${n.id}`, k: `${n.subject} ${n.period}교시 노트`, t: n.title, x: [n.core, ...n.en.map(e => `${e[0]}(${e[1]}) ${e[2]}`)].join(' · ') },
     ...n.sections.map((s, i) => ({ s: n.subject, h: `#/note/${n.id}/s${i}`, k: `${n.subject} ${n.period}교시 노트`, t: s.t, x: [s.sub, ...s.b.map(b => flat(b[1]))].filter(Boolean).join(' · ') }))]),
   ...TERMS.map(t => ({ s: '만화', h: `#/comic/${t[5][0]}`, k: `의학용어, 만화 ${t[5][0]}화`, t: `${t[0]}(${t[1]}) = ${t[2]}`, x: t[3] ? `${t[3]} ${t[4]}` : '' })),
   ...ALLQ.map(q => { const n = src(q); return { s: n.cls, h: `#/q/${q.n}`, k: q.ep ? n.no : `${n.cls} ${q.n}번 문제`, t: q.q, x: `${q.o.join(' · ')} · ${q.e}` }; })
@@ -208,9 +220,9 @@ function route() {
   const [, a = '', b = '', c = ''] = decodeURIComponent(location.hash).split('/');
   const page = [a, b, c === 'original'].join('/'), same = page === cur && a === 'note'; cur = page; run = null;
   if (same) { const el = c && document.getElementById(c); if (el) el.scrollIntoView(); else scrollTo(0, 0); return; }
-  if (!/^(s\d+|check)$/.test(c)) scrollTo(0, 0);
+  if (!/^(s\d+|en|check)$/.test(c)) scrollTo(0, 0);
   let nav = 'home', title = '';
-  if (a === 'note') { note(b, c, /^(s\d+|check)$/.test(c) && c); title = byId[b] ? `${byId[b].subject} ${byId[b].period}교시` : ''; }
+  if (a === 'note') { note(b, c, /^(s\d+|en|check)$/.test(c) && c); title = byId[b] ? `${byId[b].subject} ${byId[b].period}교시` : ''; }
   else if (a === 'quiz') { nav = 'quiz'; title = '문제 풀기'; b ? start(b) : pick(); }
   else if (a === 'q' && ALLQ.some(q => q.n === +b)) { const q = ALLQ.find(q => q.n === +b), n = src(q); nav = 'quiz'; title = n.no; run = { key: n.key, name: '문제 하나', list: [q], i: 0, got: {} }; ask(); }
   else if (a === 'comic') { nav = 'comic'; title = b === 'terms' ? '용어 사전' : COMICS[b - 1] ? `${+b}화. ${COMICS[b - 1].t}` : '만화'; b === 'terms' ? terms() : b ? comic(+b) : comics(); }

@@ -14,7 +14,7 @@
 
 ## 내용 고치기
 
-원고는 `content/notes/*.txt`와 `content/quiz.json`, 만화 쪽은 `content/comic/*.txt`에 있습니다. 고친 뒤 아래를 실행하면 `assets/data.js`가 새로 만들어집니다.
+원고는 `content/notes/*.txt`와 `content/quiz.json`, 노트 영어의 독음은 `content/english.txt`, 만화 쪽은 `content/comic/*.txt`에 있습니다. 고친 뒤 아래를 실행하면 `assets/data.js`가 새로 만들어집니다.
 
 ```bash
 python3 tools/build.py

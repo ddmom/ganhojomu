@@ -97,6 +97,33 @@ for x in rows('quiz.txt'):
 assert [c['n'] for c in comics] == list(range(1, 101)) and seq == {n: 2 for n in range(1, 101)}
 assert {e for t in terms for e in t[5]} == set(range(1, 101))
 
+# ---- 필기노트에 나오는 영어의 독음 ----
+# 노트마다 실제로 나오는 말만 [표기, 독음, 뜻, 원말, 원말 독음, 본문 표시] 로 담습니다.
+LETTER = 'A-Za-z'
+word = lambda w: re.compile(f'(?<![{LETTER}]){re.escape(w)}(?![{LETTER}])')
+english = [[v.strip() for v in x.split(' | ')] for x in (ROOT / 'content/english.txt').read_text(encoding='utf-8').splitlines() if x.strip() and not x.startswith('# ')]
+assert all(len(e) == 7 and all(e) for e in english)
+flat = lambda x: x if isinstance(x, str) else '\n'.join(map(flat, x)) if isinstance(x, list) else ''
+used = set()
+for note in notes:
+    own = '\n'.join([note['title'], note['core'], flat([[s['t'], s['sub'], *[b[1] for b in s['b']]] for s in note['sections']]), flat(note['check'])])
+    text = own + '\n' + '\n'.join('\n'.join([q['q'], *q['o'], q['e']]) for q in quiz if note['quiz'] and note['quiz'][0] <= q['n'] <= note['quiz'][1])
+    note['en'] = []
+    for i, (w, r, m, f, fr, only, inline) in enumerate(english):
+        if (only == '-' or note['id'] in only.split()) and word(w).search(text):
+            used.add(i)
+            note['en'].append([w, r, m, '' if f == '-' else f, '' if fr == '-' else fr, inline == 'o'])
+    # 독음이 빠진 영어 찾기 (O/X 표시와 A·B·C, R·P·T 낱글자는 제외)
+    rest = text
+    for e in sorted(note['en'], key=lambda e: -len(e[0])):
+        rest = word(e[0]).sub(' ', rest)
+        if e[3]:
+            rest = word(e[3]).sub(' ', rest)
+    left = set(re.findall(r'[A-Za-z]+', rest)) - set('ABCOXRPT') - {'OX'}
+    if left:
+        sys.exit(f"{note['id']}: 독음이 없는 영어 {sorted(left)}")
+assert len(used) == len(english), [english[i][0] for i in range(len(english)) if i not in used]
+
 dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
 (ROOT / 'assets/data.js').write_text(
     f'// tools/build.py 가 만든 파일입니다. content/ 를 고친 뒤 다시 만드세요.\nconst NOTES={dump(notes)};\nconst QUIZ={dump(quiz)};\n'
