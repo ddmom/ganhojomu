@@ -6,7 +6,7 @@ IV | 아이브이 | 정맥주사 | Intravenous | 인트라비너스 | - | o
 SC | 에스씨 | 피하주사 | Subcutaneous | 서브큐테이니어스 | - | o
 IM | 아이엠 | 근육주사 | Intramuscular | 인트라머스큘러 | - | o
 PR | 피알 | 항문으로 넣기 | per rectum | 페르 렉툼 | 07 | o
-BT | 비티 | 이 노트에서는 혈당검사 | blood sugar test | 블러드 슈거 테스트 | 07 | o
+BST | 비에스티 | 혈당검사 | blood sugar test | 블러드 슈거 테스트 | 07 | o
 blood sugar test | 블러드 슈거 테스트 | 혈당검사 | - | - | - | o
 BT | 비티 | 체온 | Body Temperature | 바디 템퍼러처 | 10 | o
 EMR | 이엠알 | 전자의무기록 | Electronic Medical Record | 일렉트로닉 메디컬 레코드 | - | o
