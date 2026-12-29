@@ -4,6 +4,8 @@
 원고 기호:  @ 머리글   ^ 한 줄 핵심   # 단원 | 부제   - 항목   ! 주의   " 교재 문장
             * 카드 제목 :: 내용   | 표   > 흐름   + 메모   ? 질문 :: 답   % 30초 체크 :: 내용
 """
+import hashlib
+import sys
 import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -70,8 +72,33 @@ assert covered == list(range(1, 165)), '문항 범위가 겹치거나 빠졌습�
 pages = [p for x in notes for p in range(x['pages'][0], x['pages'][1] + 1)]
 assert pages == list(range(3, 64)), '쪽 범위가 겹치거나 빠졌습니다'
 
+# ---- 만화 ----
+rows = lambda f: [x.strip() for x in (ROOT / 'content/comic' / f).read_text(encoding='utf-8').splitlines() if x.strip() and not x.startswith('# ')]
+cells = lambda x, n: (lambda c: c if len(c) == n and all(c) else sys.exit(f'칸 수가 {n}이 아님: {x}'))([v.strip() for v in x.split(' | ')])
+parts, comics = [], []
+for x in rows('episodes.txt'):
+    if x.startswith('= '):
+        parts.append(cells(x[2:], 2))
+    else:
+        n, t, k = cells(x, 3)
+        comics.append({'n': int(n), 'part': len(parts) - 1, 't': t, 'k': k})
+terms = [[t, m, '' if f == '-' else f, list(map(int, e.split()))] for t, m, f, e in (cells(x, 4) for x in rows('terms.txt'))]
+cquiz, seq = [], {}
+for x in rows('quiz.txt'):
+    ep, q, *opts, why = cells(x, 7)
+    ep = int(ep)
+    seq[ep] = k = seq.get(ep, 0) + 1
+    # 질문 글자로 순서를 정하므로 다시 만들어도 보기 순서가 같습니다.
+    o = sorted(opts, key=lambda v: hashlib.md5((q + v).encode()).hexdigest())
+    assert len(set(opts)) == 4, x
+    cquiz.append({'n': 1000 + ep * 10 + k, 'ep': ep, 'k': k, 'q': q, 'o': o, 'a': o.index(opts[0]) + 1, 'e': why})
+assert [c['n'] for c in comics] == list(range(1, 81)) and seq == {n: 2 for n in range(1, 81)}
+assert {e for t in terms for e in t[3]} == set(range(1, 81))
+
 dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
 (ROOT / 'assets/data.js').write_text(
-    f'// tools/build.py 가 만든 파일입니다. content/ 를 고친 뒤 다시 만드세요.\nconst NOTES={dump(notes)};\nconst QUIZ={dump(quiz)};\n',
+    f'// tools/build.py 가 만든 파일입니다. content/ 를 고친 뒤 다시 만드세요.\nconst NOTES={dump(notes)};\nconst QUIZ={dump(quiz)};\n'
+    f'const PARTS={dump(parts)};\nconst COMICS={dump(comics)};\nconst TERMS={dump(terms)};\nconst CQUIZ={dump(cquiz)};\n',
     encoding='utf-8')
-print(f'노트 {len(notes)}교시 · 문항 {len(quiz)}개')
+print(f'노트 {len(notes)}교시 · 문항 {len(quiz)}개 · 만화 {len(comics)}화 · 만화 문항 {len(cquiz)}개 · 용어 {len(terms)}개')
+print('정답 위치', [sum(q['a'] == i for q in cquiz) for i in (1, 2, 3, 4)], '정답이 가장 긴 문항', sum(all(len(q['o'][q['a'] - 1]) > len(o) for i, o in enumerate(q['o'], 1) if i != q['a']) for q in cquiz))
