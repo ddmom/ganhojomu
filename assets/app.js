@@ -50,7 +50,7 @@ function home() {
     <div class="row"><a class="btn pri" href="#/quiz/${t.done && t.done < 164 ? 'rest' : 'all'}">${t.done && t.done < 164 ? '안 푼 문제 이어 풀기' : '164문항 풀기'}</a><a class="btn" href="#/quiz/random">무작위 20문항</a></div></div>
     <div class="tt"><div></div>${DAYS.map(([d, w]) => `<div class="d">${+d.slice(5, 7)}.${d.slice(8)}<span>${w}</span></div>`).join('')}${cells.join('')}</div>
     ${band()}<div class="subs">${SUBJ.map(s => { const x = stat(NOTES.filter(n => n.subject === s).flatMap(qs)); return `<div class="${s}"><h2>${s}</h2><div class="bar"><i style="width:${100 * x.done / x.all}%"></i></div><p class="small mute">${x.all}문항 중 ${x.done}문항 풀이${x.done ? `, 정답 ${x.ok}` : ''}</p><a href="#/quiz/${s}">${s} 풀기</a></div>`; }).join('')}</div>
-    <div class="foot">2026년 12월 22일~29일 수업 노트를 정리한 개인 학습 자료입니다. 시험 전에는 교재와 함께 확인하세요. 풀이 기록은 이 브라우저에만 저장됩니다.${Object.keys(st.ans).length || st.ep || st.j || st.log ? '<br><button id="reset">풀이 기록 모두 지우기</button>' : ''}</div>`;
+    <div class="foot">2026년 12월 22일~29일 수업 노트를 정리한 개인 학습 자료입니다. 시험 전에는 교재와 함께 확인하세요. 풀이 기록은 이 브라우저에만 저장됩니다.${Object.keys(st.ans).length || st.ep || st.j || st.log || st.g ? '<br><button id="reset">풀이 기록 모두 지우기</button>' : ''}</div>`;
   const r = $('#reset');
   if (r) r.onclick = () => { if (!r.dataset.sure) { r.dataset.sure = 1; r.textContent = '도구 지도와 오답노트까지 모두 지워집니다. 지우려면 한 번 더 누르세요'; } else { st = { ans: {}, wrong: [] }; save(); home(); } };
 }
@@ -221,6 +221,7 @@ function route() {
   if (!/^(s\d+|en|check)$/.test(c)) scrollTo(0, 0);
   let nav = 'tool', title = '';
   if (a === 'tool') { J.room(b, c); title = TBY[b] ? TBY[b].n : ''; }
+  else if (a === 'escape') { E.route(b); title = '방탈출: 야간 근무'; }
   else if (a === 'level') { J.level(); title = '내 실력 알아보기'; }
   else if (a === 'table') { nav = 'home'; title = '시간표'; home(); }
   else if (a === 'note') { nav = 'home'; note(b, c, /^(s\d+|en|check)$/.test(c) && c); title = byId[b] ? `${byId[b].subject} ${byId[b].period}교시` : ''; }
