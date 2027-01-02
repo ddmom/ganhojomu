@@ -92,6 +92,49 @@ const E = (() => {
     ['발목을 삐어 퉁퉁 부었어요', 'ortho', 'ice', 'er surg'], ['맹장 수술 자리를 소독할 시간이에요', 'surg', 'pack', 'er csr ortho'], ['쓴 기구를 씻어 왔는데 멸균해야 해요', 'csr', 'auto', 'surg'], ['수술 기구를 다시 쓰려면 균을 모두 없애야 해요', 'csr', 'auto', 'surg'], ['호흡기 감염병으로 혼자 있는데 누가 들어와 주세요', 'iso', 'ppe', 'resp er'], ['격리실에서 막 나왔어요. 이 옷을 어떻게 하죠?', 'iso', 'ppo', 'resp'],
     ['현관에서 쓰러졌고 숨을 안 쉬어요', 'er', 'aed', 'resp'], ['밤에 자꾸 침대에서 떨어지려고 하세요, 87세예요', 'old', 'bed', 'er ortho'], ['한쪽 다리가 조금 약해서 균형 잡을 것이 필요해요, 81세예요', 'old', 'cane', 'ortho'], ['전립선 수술 뒤 소변줄을 하고 있는데 주머니가 찼어요', 'uro', 'urine', 'surg'], ['요로 결석으로 입원했는데 소변 양을 재야 한대요', 'uro', 'urine', 'surg']];
 
+  /* ---------- 힌트 수첩 ----------
+     see 환자에게서 볼 것 / ward 병동 고르는 법 / order 순서 외우는 법 / sos 돌발 때 생각할 것 */
+  const USE = { suc: '가래를 빨아들이는 기계', cath: '가래가 지나가는 가는 관. 한 번 쓰고 버려요', glove: '카테터나 멸균 물품을 만질 때 껴요', saline: '관을 시험하고 헹구는 물', spo2: '숨이 괜찮은지 숫자로 보여 줘요', glu: '피 한 방울로 혈당을 재요', strip: '혈당측정기에 끼우는 종이', lancet: '손끝을 살짝 찌르는 침', alc: '찌르기 전에 손끝을 닦아요', sharp: '바늘처럼 찌르는 것을 버려요',
+    wc: '걷기 어려운 환자를 앉혀 옮겨요', shoe: '바닥에서 미끄러지지 않게 해요', belt: '환자 허리에 매고 잡아 줘요', blanket: '옮기는 동안 따뜻하게 덮어요', hand: '무엇이든 시작하기 전에 손부터', pack: '소독에 쓸 물품이 멸균되어 들어 있어요', forc: '멸균 솜을 손 대신 집어요', bag: '피 묻은 거즈를 버려요', gown: '옷에 묻지 않게 막아요', n95: '공기 속 균을 걸러요', goggle: '눈으로 튀는 것을 막아요', exam: '손에 묻지 않게 막아요', redbox: '격리 환자에게 쓴 것을 버려요',
+    light: '파란빛으로 황달을 낮춰요', eye: '강한 빛에서 아기 눈을 지켜요', diaper: '살이 넓게 빛을 받도록 작은 것을 채워요', etherm: '빛을 쬐는 동안 체온을 살펴요', rail: '침대에서 떨어지지 않게 막아요', bell: '혼자 일어나지 않고 부르게 해요', lamp: '밤에도 발밑이 보이게 해요', aed: '멈춘 심장에 전기 충격을 줘요', towel: '젖은 가슴을 닦아야 패드가 붙어요', scissor: '겉옷을 빨리 열어요', ext: '작은 불을 바로 꺼요', wet: '연기를 막으려고 코와 입을 가려요', flash: '깜깜한 연기 속에서 길을 비춰요' };
+  const BOOK = {
+    c1: { see: '가슴에서 그렁그렁 소리, 낮은 산소포화도', ward: '숨과 가래 문제는 호흡기내과', order: '앉히고, 켜고, 열고, 시험하고, 지켜본다', sos: '흡인은 가래와 함께 산소도 빼앗아요. 얼굴이 파래지면 무조건 멈추기!' },
+    c2: { see: '식은땀, 손떨림, 배고픔, 당뇨병', ward: '당뇨병과 호르몬은 내분비내과', order: '닦고, 끼우고, 찌르고, 대고, 버린다', sos: '혈당이 낮은데 삼킬 수 있으면 빨리 흡수되는 단것. 먼저 간호사에게 알리고 곁을 지켜요. 기름진 것은 느려요.' },
+    c3: { see: '다리 수술, 검사실로 이동', ward: '뼈와 관절은 정형외과', order: '놓고, 잠그고, 접고, 앉히고, 올리고, 출발한다', sos: '어지럽다고 하면 걷기를 멈추고 먼저 앉혀요. 혼자 두지 않아요.' },
+    c4: { see: '배 수술 상처, 젖은 거즈', ward: '수술한 환자는 외과', order: '손, 확인, 먼 쪽, 가까운 쪽, 집게, 버리기', sos: '젖거나 찢어진 멸균 포장은 통째로 쓰지 않아요.' },
+    c5: { see: '기침, 감염병 의심, 격리 지시', ward: '옮을 수 있는 병은 격리병동', order: '손, 가운, 마스크, 고글, 장갑. “손가마고장”', sos: '벗을 때는 가장 더러운 장갑이 먼저, 숨길을 지키는 마스크가 맨 나중.' },
+    c6: { see: '태어난 지 며칠, 노란 얼굴', ward: '갓난아기는 신생아실', order: '벗기고, 가리고, 켜고, 돌리고, 잰다', sos: '먹일 때는 빛을 쉬어요. 안대도 벗기고 눈을 맞춰요.' },
+    c7: { see: '고령, 밤에 혼자 일어남, 미끄러질 뻔함', ward: '넘어지기 쉬운 어르신은 노인병동', order: '잠그고, 낮추고, 올리고, 쥐여 주고, 켠다', sos: '바닥의 물은 본 사람이 바로 치워요.' },
+    c8: { see: '반응 없음, 숨 없음', ward: '1초가 급한 환자는 응급실', order: '켜고, 닦고, 붙이고, 떨어지고, 누르고, 다시 압박', sos: '분석하거나 충격을 줄 때는 아무도 환자에게 닿으면 안 돼요.' },
+    c9: { see: '연기, 몰려든 사람들', ward: '불을 보면 알리고 신고하기가 첫째. 엘리베이터는 타지 않아요', order: '스스로 걷는 사람부터, 도움이 많이 필요한 환자는 그다음, 직원은 맨 나중', sos: '문손잡이가 뜨거우면 그 너머가 불이에요. 열지 말고 돌아가요.' } };
+  const PG = ['환자', '도구', '순서', '돌발', '숫자'];
+  const page = (k, i) => { const b = BOOK[k.id]; return [
+    `<h3>이런 모습이 보이면</h3><p class="bg">${b.see}</p><h3>${k.w ? '병동 고르는 법' : '가장 먼저 할 일'}</h3><p class="bg">${b.ward}</p>`,
+    `<h3>찾을 물건 ${k.need.length}가지</h3><div class="bits">${k.need.map(x => `<div>${pic(x)}<p><b>${IT[x][0]}</b>${x === 'glove' && k.id === 'c4' ? '상처에 쓸 멸균 물품을 만질 때 껴요' : USE[x]}</p></div>`).join('')}</div>`,
+    `<h3>이렇게 외워요</h3><p class="bg">${b.order}</p><ol>${k.steps.map(s => `<li>${s}</li>`).join('')}</ol>`,
+    `<h3>갑자기 일이 생기면</h3><p class="bg">${b.sos}</p>`,
+    `<h3>문을 여는 숫자</h3><p class="bg">${k.memo}</p><p>${k.lock[0]}</p>`][i]; };
+  const book = (k, i) => `<div class="nb"><div class="nbt">${PG.map((n, x) => `<button data-pg="${x}" aria-pressed="${x === i}">${n}</button>`).join('')}</div><div class="nbp">${page(k, i)}</div><div class="nbn"><button data-pg="${i - 1}"${i ? '' : ' disabled'}>이전 쪽</button><span>${i + 1} / 5</span><button data-pg="${i + 1}"${i < 4 ? '' : ' disabled'}>다음 쪽</button></div></div>`;
+  const turn = (box, k, i) => { box.innerHTML = book(k, i); box.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => turn(box, k, +b.dataset.pg)); };
+  /* 게임 중에 펼치기. 진행은 그대로 남습니다. */
+  function peek() {
+    X.peek = true; const d = document.createElement('dialog'); d.className = 'nbd'; d.setAttribute('aria-label', '힌트 수첩'); d.innerHTML = '<div class="nbb"></div><button class="btn go cl">덮고 계속하기</button>'; $('.esc').append(d); turn(d.firstChild, X.k, X.pg); d.querySelector('.cl').onclick = () => d.close(); d.onclose = () => d.remove(); d.onclick = e => { if (e.target === d) d.close(); }; d.showModal();
+  }
+  /* 들어가기 전에 읽기 */
+  function ready(k) {
+    X = null; const old = g().best[k.id];
+    paint(`<div class="etop"><a href="#/escape">사건 목록</a><b>${k.title}</b><span></span></div><h1>들어가기 전에, 힌트 수첩</h1><p class="sub2">다섯 쪽만 넘겨 보세요. 게임 중에도 다시 펼칠 수 있고, 별은 줄지 않아요.</p><div id="nb"></div><div class="stack"><button class="btn go" id="in">방으로 들어가기</button>${old ? `<p class="sub2">${old.n ? '수첩 없이 나온 방이에요. 대단해요!' : '이번에는 수첩을 펼치지 않고 나와 보세요. 금색 배지를 받아요.'}</p>` : ''}</div>`);
+    turn($('#nb'), k, 0); $('#in').onclick = () => start(k);
+  }
+  /* 전체 수첩: 병동 표와 방별 수첩 */
+  function allbook() {
+    X = null; const b = g().best, W = [['resp', '숨이 참, 가래, 폐렴'], ['endo', '당뇨병, 저혈당'], ['ortho', '뼈, 관절, 깁스'], ['surg', '배 수술, 상처'], ['iso', '옮을 수 있는 병'], ['nb', '갓 태어난 아기'], ['er', '쓰러짐, 숨 없음'], ['old', '고령, 넘어질 위험'], ['uro', '소변, 전립선, 결석'], ['csr', '쓴 기구를 씻고 멸균']];
+    const T = [...new Set(CALLS.map(c => c[2]))].map(x => TBY[x]);
+    paint(`<div class="etop"><a href="#/escape">사건 목록</a><b>힌트 수첩</b><span></span></div><h1>방마다 한 권</h1><div class="bkl">${CASES.map((k, i) => !i || b[CASES[i - 1].id] ? `<a href="#/escape/${k.id}"><i>${i + 1}</i><b>${k.title}</b><span>${BOOK[k.id].see}</span></a>` : `<div><i>${i + 1}</i><b>잠긴 문</b><span>앞의 방을 나오면 펼쳐져요</span></div>`).join('')}</div>
+      <h1>어떤 환자는 어느 병동?</h1><div class="nb"><div class="nbp"><dl class="wt">${W.map(([w, t]) => `<div><dt>${t}</dt><dd>${WARD[w]}</dd></div>`).join('')}</dl></div></div>
+      <h1>이럴 때 이 도구</h1><div class="nb"><div class="nbp"><div class="bits">${T.map(t => `<div>${fig(t, -1)}<p><b>${t.n.replace(/ \(.*/, '')}</b>${t.u}</p></div>`).join('')}</div></div></div><div class="stack"><a class="btn go" href="#/escape/rush">긴급 호출 해 보기</a></div>`);
+  }
+
   /* ---------- 방 그림 ---------- */
   const SPOT = { cab: '유리장', drw: '서랍장', cart: '처치 카트', bed: '침대 밑', sink: '세면대', brd: '게시판' };
   const JOKE = ['“내 요구르트 먹은 사람, 자수하면 용서함.” 수간호사 백', '“신규 선생님, 뛰지 말고 빨리 걸으세요.”', '“체중계는 거짓말을 안 합니다. 그래서 미워요.”', '“커피는 셀프, 손위생도 셀프.”', '“오늘의 식단: 미역국. 시험 보는 사람은 비켜 가세요.”'];
@@ -121,26 +164,30 @@ const E = (() => {
   /* ---------- 진행 ---------- */
   const g = () => st.g ||= { best: {} };
   let X = null;
-  const paint = (h, up = true) => { main.innerHTML = `<div class="esc">${h}</div>`; if (up) scrollTo(0, 0); };
+  const paint = (h, up = true) => { main.innerHTML = `<div class="esc">${h}</div>`; const n = $('.nbk'); if (n) n.onclick = peek; if (up) scrollTo(0, 0); };
   const hearts = () => `<span class="hts" role="img" aria-label="남은 마음 ${X.h}">${[1, 2, 3, 4, 5].map(i => `<svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 21C-4 10 5 -1 12 7C19 -1 28 10 12 21z" fill="${i <= X.h ? '#ff5a6e' : 'none'}" stroke="#ff5a6e" stroke-width="1.500"/></svg>`).join('')}</span>`;
   const STEP = ['호출', '도구 찾기', '처치', '돌발', '탈출'];
-  const bar = i => `<div class="etop"><a href="#/escape">나가기</a><b>${X.k.title}</b>${hearts()}</div><ol class="estep">${STEP.map((n, k) => `<li${k === i ? ' aria-current="step"' : k < i ? ' class="ok"' : ''}>${n}</li>`).join('')}</ol>`;
-  const hurt = (why, item) => { X.miss++; X.h--; X.note.push(why); if (X.h > 0) return false; paint(`<div class="efin"><h1>잠깐, 숨을 골라요</h1><p>마음을 모두 썼어요. 병원에서도 모르면 멈추고 물어보는 것이 맞아요.</p><ul class="wrn">${X.note.slice(-5).map(n => `<li>${n}</li>`).join('')}</ul><div class="stack"><button class="btn go" id="re">다시 도전</button>${X.k.tool ? `<a class="btn" href="#/tool/${X.k.tool}">${TBY[X.k.tool].n} 사용설명 보기</a>` : ''}<a class="btn" href="#/escape">사건 목록</a></div></div>`); const k = X.k; $('#re').onclick = () => play(k.id); return true; };
+  const bar = i => { X.pg = i; return `<div class="etop"><a href="#/escape">나가기</a><b>${X.k.title}</b>${hearts()}</div><ol class="estep">${STEP.map((n, k) => `<li${k === i ? ' aria-current="step"' : k < i ? ' class="ok"' : ''}>${n}</li>`).join('')}</ol><button class="nbk">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h13a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1H5z" fill="#ffe27a" stroke="#33270a" stroke-width="1.600"/><path d="M8.500 3v18M11.500 8h5M11.500 12h5" stroke="#33270a" stroke-width="1.600"/></svg>'}힌트 수첩 펼치기</button>`; };
+  const hurt = (why, item) => { X.miss++; X.h--; X.note.push(why); if (X.h > 0) return false; paint(`<div class="efin"><h1>잠깐, 숨을 골라요</h1><p>마음을 모두 썼어요. 병원에서도 모르면 멈추고 물어보는 것이 맞아요.</p><ul class="wrn">${X.note.slice(-5).map(n => `<li>${n}</li>`).join('')}</ul><div class="stack"><button class="btn go" id="re">수첩 보고 다시 도전</button>${X.k.tool ? `<a class="btn" href="#/tool/${X.k.tool}">${TBY[X.k.tool].n} 사용설명 보기</a>` : ''}<a class="btn" href="#/escape">사건 목록</a></div></div>`); const k = X.k; $('#re').onclick = () => ready(k); return true; };
 
   function list() {
     X = null; const b = g().best, open = i => !i || b[CASES[i - 1].id], total = CASES.reduce((s, k) => s + (b[k.id]?.s || 0), 0), now = CASES.findIndex((k, i) => open(i) && !b[k.id]);
-    paint(`<div class="cover">${scene(CASES[Math.max(0, now)], { seen: new Set() }).replace(/tabindex="0" role="button"/g, '')}<div><h1>방탈출: 야간 근무</h1><p>새벽 1시, 모든 병동의 문이 잠겼어요. 환자를 돌봐야 문이 열립니다.</p>${now >= 0 ? `<a class="btn go" href="#/escape/${CASES[now].id}">${now ? '이어서 하기' : '근무 시작'}</a>` : '<p><b>해가 떴어요. 아홉 개의 방을 모두 나왔습니다!</b></p>'}</div></div>
-      <div class="doors">${CASES.map((k, i) => { const d = b[k.id], o = open(i); return `<${o ? `a href="#/escape/${k.id}"` : 'div'} class="dr${d ? ' ok' : o ? ' now' : ''}"><i>${d ? '<svg viewBox="0 0 24 24"><path d="M5 13l5 5L20 7" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg>' : i + 1}</i><b>${o ? k.title : '잠긴 문'}</b><small>${d ? `${'★'.repeat(d.s)}${'☆'.repeat(3 - d.s)}` : o ? '지금 열 수 있어요' : '앞의 방을 먼저'}</small></${o ? 'a' : 'div'}>`; }).join('')}</div>
+    paint(`<div class="cover">${scene(CASES[Math.max(0, now)], { seen: new Set() }).replace(/tabindex="0" role="button"/g, '')}<div><p><a class="bkh" href="#/">생존 길로</a></p><h1>방탈출: 야간 근무</h1><p>새벽 1시, 모든 병동의 문이 잠겼어요. 환자를 돌봐야 문이 열립니다.</p>${now >= 0 ? `<a class="btn go" href="#/escape/${CASES[now].id}">${now ? '수첩 보고 다음 방으로' : '힌트 수첩 보고 시작'}</a>` : '<p><b>해가 떴어요. 아홉 개의 방을 모두 나왔습니다!</b></p>'}</div></div>
+      <div class="doors">${CASES.map((k, i) => { const d = b[k.id], o = open(i); return `<${o ? `a href="#/escape/${k.id}"` : 'div'} class="dr${d ? ' ok' : o ? ' now' : ''}"><i>${d ? '<svg viewBox="0 0 24 24"><path d="M5 13l5 5L20 7" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg>' : i + 1}</i><b>${o ? k.title : '잠긴 문'}</b><small>${d ? `${'★'.repeat(d.s)}${'☆'.repeat(3 - d.s)}${d.n ? '<br><em>수첩 없이</em>' : ''}` : o ? '지금 열 수 있어요' : '앞의 방을 먼저'}</small></${o ? 'a' : 'div'}>`; }).join('')}</div>
       <p class="tot">모은 별 ${total} / ${CASES.length * 3}</p>
+      <a class="bk1" href="#/escape/book"><b>힌트 수첩</b><span>병동 고르는 법, 찾을 도구, 순서, 비밀번호 숫자를 먼저 익혀요</span></a>
       <a class="rush" href="#/escape/rush"><b>긴급 호출 10건</b><span>12초 안에 병동과 도구를 고르기. ${g().rush ? `최고 ${g().rush}건` : '아직 기록이 없어요'}</span></a>
       <p class="mute small">게임 속 환자는 모두 지어낸 인물이에요. 실제 환자에게는 병원 지침과 간호사의 지시를 따르세요.</p>`);
   }
   function play(id) {
-    const i = CASES.findIndex(k => k.id === id); if (id === 'rush') return rush(); if (i < 0 || i && !g().best[CASES[i - 1].id]) return list();
-    const k = CASES[i], sp = shuffle(['cab', 'drw', 'cart', 'bed', 'sink']), box = { cab: [], drw: [], cart: [], bed: [], sink: [], brd: [] };
+    const i = CASES.findIndex(k => k.id === id); if (id === 'rush') return rush(); if (id === 'book') return allbook(); if (i < 0 || i && !g().best[CASES[i - 1].id]) return list();
+    ready(CASES[i]);
+  }
+  function start(k) {
+    const i = CASES.indexOf(k), sp = shuffle(['cab', 'drw', 'cart', 'bed', 'sink']), box = { cab: [], drw: [], cart: [], bed: [], sink: [], brd: [] };
     shuffle([...k.need, ...k.decoy.map(d => d[0])]).forEach((x, n) => box[sp[n % 5]].push(x));
     const ms = shuffle(['brd', ...sp])[0];
-    X = { k, h: 5, miss: 0, hint: 0, note: [], box, ms, memo: false, seen: new Set(), got: [], out: new Set(), t: performance.now(), joke: JOKE[i % JOKE.length] }; call();
+    X = { k, h: 5, miss: 0, peek: false, note: [], box, ms, memo: false, seen: new Set(), got: [], out: new Set(), t: performance.now(), joke: JOKE[i % JOKE.length] }; call();
   }
   function call(bad) {
     const k = X.k, o = X.co ||= shuffle(k.copts ? k.copts.map(([n, r]) => ({ n, r })) : k.opts.map(w => ({ n: WARD[w], r: w === k.w })));
@@ -152,11 +199,11 @@ const E = (() => {
     const k = X.k, all = X.got.length === k.need.length, left = sp && sp !== 'door' ? X.box[sp].filter(x => !X.got.includes(x) && !X.out.has(x)) : [];
     paint(`${bar(1)}<div class="mis"><b>${k.chart}</b><span>필요한 물건 ${X.got.length} / ${k.need.length}</span></div>${scene(k, X)}
       <div class="pan" aria-live="polite">${msg ? `<p class="emsg">${msg}</p>` : ''}${sp && sp !== 'door' ? `<h2>${SPOT[sp]}</h2><div class="its">${left.map(x => `<button data-x="${x}">${pic(x)}<b>${IT[x][0]}</b></button>`).join('')}</div>${X.ms === sp ? `<p class="stick">${k.memo}</p>` : sp === 'brd' ? `<p class="stick">${X.joke}</p>` : ''}${!left.length && sp !== 'brd' && X.ms !== sp ? '<p>텅 비었어요.</p>' : ''}` : msg ? '' : '<p>방 안의 물건을 눌러 열어 보세요. 이 환자에게 필요한 것만 챙겨요.</p>'}</div>
-      <div class="belt2">${k.need.map((_, i) => X.got[i] ? `<div class="sl2 on">${pic(X.got[i])}<small>${IT[X.got[i]][0]}</small></div>` : `<div class="sl2">${X.hint && !all ? `<small>${IT[k.need.filter(n => !X.got.includes(n))[i - X.got.length]][0]}</small>` : '?'}</div>`).join('')}</div>
-      <div class="stack">${all ? '<button class="btn go" id="tr">다 모았어요! 처치 시작</button>' : `<button class="btn" id="hi"${X.hint ? ' disabled' : ''}>${X.hint ? '힌트: 빈칸에 이름이 보여요' : '힌트 보기 (별이 줄어요)'}</button>`}</div>`, up);
+      <div class="belt2">${k.need.map((_, i) => X.got[i] ? `<div class="sl2 on">${pic(X.got[i])}<small>${IT[X.got[i]][0]}</small></div>` : `<div class="sl2">?</div>`).join('')}</div>
+      ${all ? '<div class="stack"><button class="btn go" id="tr">다 모았어요! 처치 시작</button></div>' : ''}`, up);
     main.querySelectorAll('.hot').forEach(h => { const f = () => { const s = h.dataset.s; if (s === 'door') return find(null, all ? '처치를 마치면 비밀번호를 넣을 수 있어요.' : '잠겨 있어요. 환자를 돌봐야 열려요.', false); X.seen.add(s); if (X.ms === s) X.memo = true; find(s, '', false); }; h.onclick = f; h.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }; });
     main.querySelectorAll('.its button').forEach(b => b.onclick = () => { const x = b.dataset.x; if (k.need.includes(x)) { X.got.push(x); return find(sp, `${IT[x][0]}, 챙겼어요.`, false); } X.out.add(x); const why = k.decoy.find(d => d[0] === x)[1]; if (!hurt(`${IT[x][0]}: ${why}`)) find(sp, `${IT[x][0]}? ${why}`, false); });
-    if ($('#hi')) $('#hi').onclick = () => { X.hint++; find(sp, '', false); }; if ($('#tr')) $('#tr').onclick = () => treat();
+    if ($('#tr')) $('#tr').onclick = () => treat();
   }
   function treat(put = 0, bad = -1, up = true) {
     const k = X.k, o = X.so ||= shuffle(k.steps.map((_, i) => i)), done = put === k.steps.length;
@@ -172,12 +219,12 @@ const E = (() => {
   function lock(v, msg, bad) {
     const k = X.k, [q, code] = k.lock;
     paint(`${bar(4)}<h1>문 비밀번호</h1><p class="lq">${q}</p><div class="kd${bad ? ' shake' : ''}" aria-live="polite">${[...code].map((_, i) => `<b>${v[i] ?? ''}</b>`).join('')}</div><div class="kp">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 'x', 0, 'm'].map(n => n === 'x' ? '<button data-k="x">지움</button>' : n === 'm' ? '<button data-k="m">메모</button>' : `<button data-k="${n}">${n}</button>`).join('')}</div>${X.sm ? `<p class="stick">${k.memo}</p>` : ''}<p class="emsg" aria-live="polite">${msg || ''}</p>`, !v && !bad && !msg && !X.sm);
-    main.querySelectorAll('.kp button').forEach(b => b.onclick = () => { const n = b.dataset.k; if (n === 'x') return lock(v.slice(0, -1), '', false); if (n === 'm') { if (!X.memo && !X.sm) X.hint++; X.sm = true; return lock(v, X.memo ? '방에서 찾은 메모예요.' : '메모를 못 찾았군요. 동료가 알려 줬어요. (별이 줄어요)'); } v += n; if (v.length < code.length) return lock(v); if (v === code) return clear(); if (!hurt(`${q}: ${code}`)) lock('', '열리지 않아요. 다시 생각해 보세요.', true); });
+    main.querySelectorAll('.kp button').forEach(b => b.onclick = () => { const n = b.dataset.k; if (n === 'x') return lock(v.slice(0, -1), '', false); if (n === 'm') { X.sm = true; return lock(v, X.memo ? '방에서 찾은 메모예요.' : '메모를 못 찾았군요. 동료가 알려 줬어요.'); } v += n; if (v.length < code.length) return lock(v); if (v === code) return clear(); if (!hurt(`${q}: ${code}`)) lock('', '열리지 않아요. 다시 생각해 보세요.', true); });
   }
   function clear() {
-    const k = X.k, s = X.miss + X.hint === 0 ? 3 : X.miss + X.hint <= 2 ? 2 : 1, sec = Math.round((performance.now() - X.t) / 1000), b = g().best, old = b[k.id], i = CASES.indexOf(k), nx = CASES[i + 1];
-    b[k.id] = { s: Math.max(s, old?.s || 0), t: Math.min(sec, old?.t || 1e9) }; save(); X.open = true;
-    paint(`<div class="efin win2"><div class="opn"><svg viewBox="0 0 360 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0H360V190H0z" fill="#ffe1a0"/><path d="M0 0L130 62V128L0 190z" fill="#f3b96a"/><path d="M360 0L230 62V128L360 190z" fill="#f3b96a"/><path d="M0 190L130 128H230L360 190z" fill="#c98f52"/><rect x="130" y="62" width="100" height="66" fill="#fff3cf"/><circle cx="180" cy="112" r="24" fill="#ff9a3c"/><path d="M130 118h100v10H130z" fill="#6f8f5a"/><path d="M46 34l40 18v92l-40 22zM314 34l-40 18v92l40 22z" fill="#8a5a2b" stroke="#5c3b1f" stroke-width="3"/></svg><i></i></div><h1>${nx ? '철컥! 문이 열렸어요' : '해가 떠요. 근무 끝!'}</h1><p class="star" aria-label="별 ${s}개">${'★'.repeat(s)}<span>${'★'.repeat(3 - s)}</span></p><p>${Math.floor(sec / 60)}분 ${sec % 60}초 걸렸어요.${old && s > old.s ? ' 별을 더 모았어요!' : ''}</p>${X.note.length ? `<h2>오늘 배운 것</h2><ul class="wrn">${[...new Set(X.note)].slice(0, 5).map(n => `<li>${n}</li>`).join('')}</ul>` : '<p>한 번도 틀리지 않았어요. 수간호사님이 요구르트를 주셨습니다.</p>'}
+    const k = X.k, s = X.miss === 0 ? 3 : X.miss <= 2 ? 2 : 1, sec = Math.round((performance.now() - X.t) / 1000), b = g().best, old = b[k.id], i = CASES.indexOf(k), nx = CASES[i + 1];
+    b[k.id] = { s: Math.max(s, old?.s || 0), t: Math.min(sec, old?.t || 1e9), n: old?.n || (X.peek ? 0 : 1) }; save(); X.open = true;
+    paint(`<div class="efin win2"><div class="opn"><svg viewBox="0 0 360 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0H360V190H0z" fill="#ffe1a0"/><path d="M0 0L130 62V128L0 190z" fill="#f3b96a"/><path d="M360 0L230 62V128L360 190z" fill="#f3b96a"/><path d="M0 190L130 128H230L360 190z" fill="#c98f52"/><rect x="130" y="62" width="100" height="66" fill="#fff3cf"/><circle cx="180" cy="112" r="24" fill="#ff9a3c"/><path d="M130 118h100v10H130z" fill="#6f8f5a"/><path d="M46 34l40 18v92l-40 22zM314 34l-40 18v92l40 22z" fill="#8a5a2b" stroke="#5c3b1f" stroke-width="3"/></svg><i></i></div><h1>${nx ? '철컥! 문이 열렸어요' : '해가 떠요. 근무 끝!'}</h1><p class="star" aria-label="별 ${s}개">${'★'.repeat(s)}<span>${'★'.repeat(3 - s)}</span></p><p>${Math.floor(sec / 60)}분 ${sec % 60}초 걸렸어요.${old && s > old.s ? ' 별을 더 모았어요!' : ''}</p>${X.peek ? '' : '<p class="bdg">수첩을 펼치지 않고 탈출!</p>'}${X.note.length ? `<h2>오늘 배운 것</h2><ul class="wrn">${[...new Set(X.note)].slice(0, 5).map(n => `<li>${n}</li>`).join('')}</ul>` : '<p>한 번도 틀리지 않았어요. 수간호사님이 요구르트를 주셨습니다.</p>'}
       <div class="stack">${nx ? `<a class="btn go" href="#/escape/${nx.id}">다음 방: ${nx.title}</a>` : ''}${k.tool ? `<a class="btn" href="#/tool/${k.tool}">${TBY[k.tool].n} 사용설명 보기</a>` : '<a class="btn" href="#/note/19">황달과 광선요법 노트 보기</a>'}<a class="btn" href="#/escape">사건 목록</a></div></div>`);
   }
   /* ---------- 긴급 호출 ---------- */
@@ -194,5 +241,5 @@ const E = (() => {
       clearInterval(id); id = setInterval(() => { if (!document.body.contains(here)) return clearInterval(id); const s = (performance.now() - t0) / 12000; here.style.width = Math.max(0, 100 - s * 100) + '%'; if (s >= 1) fin(-1); }, 100);
     }; next();
   }
-  return { route: id => id ? play(id) : list(), CASES, CALLS, IT };
+  return { route: id => id ? play(id) : list(), CASES, CALLS, IT, BOOK, USE };
 })();

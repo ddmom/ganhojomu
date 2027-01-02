@@ -19,10 +19,11 @@ const SHORT = { '01': '영아기~학령전기', '02': '학령기~중년기', '03
 const byId = Object.fromEntries(NOTES.map(n => [n.id, n]));
 const qs = n => n.quiz ? QUIZ.slice(n.quiz[0] - 1, n.quiz[1]) : [];
 const noteOf = q => NOTES.find(n => n.quiz && q.n >= n.quiz[0] && q.n <= n.quiz[1]);
-const ALLQ = [...QUIZ, ...CQUIZ, ...TQUIZ];
+const ALLQ = [...QUIZ, ...CQUIZ, ...TQUIZ, ...EQUIZ];
 const epq = e => CQUIZ.filter(q => q.ep === e);
 // 문항이 나온 곳: 노트 교시 또는 만화 화
-const src = q => { if (q.tool) { const t = TBY[q.tool]; return { cls: '도구', no: `도구, ${t.n}`, href: `#/tool/${t.id}`, go: `${t.n} 사용설명 보기`, key: 't' + t.id }; } if (q.ep) return { cls: '만화', no: `만화 ${q.ep}화 문제 ${q.k}`, href: `#/comic/${q.ep}`, go: `만화 ${q.ep}화 다시 보기`, key: 'c' + q.ep };
+const src = q => { if (q.unit) { const u = EXUNIT.find(x => x.id === q.unit), s = EXSUB[u.s][0]; return { cls: s, no: `${s}, ${u.n}`, href: `#/live/x${u.s}/${EXUNIT.filter(x => x.s === u.s).indexOf(u)}`, go: '생존 수첩 보기', key: u.id }; }
+  if (q.tool) { const t = TBY[q.tool]; return { cls: '도구', no: `도구, ${t.n}`, href: `#/tool/${t.id}`, go: `${t.n} 사용설명 보기`, key: 't' + t.id }; } if (q.ep) return { cls: '만화', no: `만화 ${q.ep}화 문제 ${q.k}`, href: `#/comic/${q.ep}`, go: `만화 ${q.ep}화 다시 보기`, key: 'c' + q.ep };
   const n = noteOf(q); return { cls: n.subject, no: `${q.n}번, ${n.subject} ${n.period}교시`, href: `#/note/${n.id}`, go: `${n.subject} ${n.period}교시 노트 보기`, key: n.id }; };
 const day = d => `${+d.slice(5, 7)}월 ${+d.slice(8)}일`;
 
@@ -50,7 +51,7 @@ function home() {
     <div class="row"><a class="btn pri" href="#/quiz/${t.done && t.done < 164 ? 'rest' : 'all'}">${t.done && t.done < 164 ? '안 푼 문제 이어 풀기' : '164문항 풀기'}</a><a class="btn" href="#/quiz/random">무작위 20문항</a></div></div>
     <div class="tt"><div></div>${DAYS.map(([d, w]) => `<div class="d">${+d.slice(5, 7)}.${d.slice(8)}<span>${w}</span></div>`).join('')}${cells.join('')}</div>
     ${band()}<div class="subs">${SUBJ.map(s => { const x = stat(NOTES.filter(n => n.subject === s).flatMap(qs)); return `<div class="${s}"><h2>${s}</h2><div class="bar"><i style="width:${100 * x.done / x.all}%"></i></div><p class="small mute">${x.all}문항 중 ${x.done}문항 풀이${x.done ? `, 정답 ${x.ok}` : ''}</p><a href="#/quiz/${s}">${s} 풀기</a></div>`; }).join('')}</div>
-    <div class="foot">2026년 12월 22일~29일 수업 노트를 정리한 개인 학습 자료입니다. 시험 전에는 교재와 함께 확인하세요. 풀이 기록은 이 브라우저에만 저장됩니다.${Object.keys(st.ans).length || st.ep || st.j || st.log || st.g ? '<br><button id="reset">풀이 기록 모두 지우기</button>' : ''}</div>`;
+    <div class="foot">2026년 12월 22일~29일 수업 노트를 정리한 개인 학습 자료입니다. 시험 전에는 교재와 함께 확인하세요. 풀이 기록은 이 브라우저에만 저장됩니다.${Object.keys(st.ans).length || st.ep || st.j || st.log || st.g || st.sv ? '<br><button id="reset">풀이 기록 모두 지우기</button>' : ''}</div>`;
   const r = $('#reset');
   if (r) r.onclick = () => { if (!r.dataset.sure) { r.dataset.sure = 1; r.textContent = '도구 지도와 오답노트까지 모두 지워집니다. 지우려면 한 번 더 누르세요'; } else { st = { ans: {}, wrong: [] }; save(); home(); } };
 }
@@ -61,7 +62,7 @@ const READ = Object.fromEntries(TERMS.map(t => [t[0], t[1].replace(/ \(.*\)$/, '
 const withRead = s => s.replace(/[A-Za-z][A-Za-z0-9/-]*/g, w => READ[w] ? `${w}(${READ[w]})` : w);
 const RE_TERM = new RegExp(`(?<![A-Za-z0-9/])(?:${Object.keys(READ).filter(t => /^[A-Za-z]/.test(t)).sort((a, b) => b.length - a.length).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![A-Za-z0-9/])`, 'g');
 const say = l => `<p class="say"><b>읽는 법</b>${l.map(([t, r]) => `<span>${esc(t)} <i>${esc(r)}</i></span>`).join('')}</p>`;
-const readLine = q => { if (q.tool) return ''; const l = [...new Set([q.q, ...q.o, q.e].join(' ').match(RE_TERM) || [])]; if (!q.ep) { const t = [q.q, ...q.o, q.e].join(' '), e = noteOf(q).en.filter(x => RX(x[0]).test(t)); return e.length ? say(e.map(x => [x[0], x[1]])) : ''; }
+const readLine = q => { if (q.tool || q.unit) return ''; const l = [...new Set([q.q, ...q.o, q.e].join(' ').match(RE_TERM) || [])]; if (!q.ep) { const t = [q.q, ...q.o, q.e].join(' '), e = noteOf(q).en.filter(x => RX(x[0]).test(t)); return e.length ? say(e.map(x => [x[0], x[1]])) : ''; }
   return l.length ? say(l.map(t => [t, READ[t]])) : ''; };
 const pad = n => String(n).padStart(2, '0');
 const readBtn = () => `<a class="btn pri in" href="#/comic/${st.ep || 1}">${st.ep ? `${st.ep}화 이어 보기` : '1화부터 보기'}</a>`;
@@ -137,6 +138,7 @@ function note(id, view, sec) {
 /* ---------- 문제 ---------- */
 function pick() {
   main.innerHTML = `<h1>어떤 문제를 풀까요?</h1><div class="row" style="margin-top:20px"><a class="btn pri" href="#/quiz/all">164문항 전체</a><a class="btn" href="#/quiz/random">무작위 20문항</a><a class="btn" href="#/quiz/rest">안 푼 문제만</a></div>
+    <section class="시험 cpick"><h2>국가시험 과목 ${EQUIZ.length}문항</h2><p class="small mute">출제범위에 맞추어 새로 지은 다섯 보기 연습 문제예요. 실제 기출문제가 아니에요.</p><div class="pick">${EXSUB.map(([s], i) => `<section class="${s}"><h2>${s}</h2>${EXUNIT.filter(u => u.s === i).map(u => { const x = stat(u.q); return `<a class="unit" href="#/quiz/${u.id}"><b>${esc(u.n)}</b><span>${x.done ? `${x.ok}/${x.all} 정답` : `${x.all}문항`}</span></a>`; }).join('')}<a class="unit" href="#/quiz/x${i}"><b>${s} 전체</b><span>${EXUNIT.filter(u => u.s === i).length * 8}문항</span></a></section>`).join('')}</div></section>
     <div class="pick">${SUBJ.map(s => { const ns = NOTES.filter(n => n.subject === s && n.quiz); return `<section class="${s}"><h2>${s}</h2>${ns.map(n => { const x = stat(qs(n)); return `<a class="unit" href="#/quiz/${n.id}"><b>${esc(n.title)}</b><span>${x.done ? `${x.ok}/${x.all} 정답` : `${x.all}문항`}</span></a>`; }).join('')}<a class="unit" href="#/quiz/${s}"><b>${s} 전체</b><span>${ns.flatMap(qs).length}문항</span></a></section>`; }).join('')}</div>
     <section class="도구 cpick"><h2>간호 도구 ${TQUIZ.length}문항</h2><div class="pick"><a class="unit" href="#/quiz/tools20"><b>도구 무작위</b><span>20문항</span></a><a class="unit" href="#/quiz/tools"><b>도구 전체</b><span>${TQUIZ.length}문항</span></a></div></section>
     <section class="만화 cpick"><h2>만화 의학용어 ${CQUIZ.length}문항</h2><div class="pick">${PARTS.map(([t], i) => { const x = stat(CQUIZ.filter(q => COMICS[q.ep - 1].part === i)); return `<a class="unit" href="#/quiz/p${i + 1}"><b>${i + 1}부. ${t}</b><span>${x.done ? `${x.ok}/${x.all} 정답` : `${x.all}문항`}</span></a>`; }).join('')}<a class="unit" href="#/quiz/comic"><b>만화 문제 전체</b><span>${CQUIZ.length}문항</span></a><a class="unit" href="#/quiz/comic20"><b>만화 무작위</b><span>20문항</span></a></div></section>`;
@@ -151,6 +153,8 @@ function start(k) {
   else if (k === 'wrong') [list, name] = [ALLQ.filter(q => st.wrong.includes(q.n)), '오답 다시 풀기'];
   else if (k === 'tools') [list, name] = [TQUIZ, '도구 문제 전체'];
   else if (k === 'tools20') [list, name] = [shuffle(TQUIZ).slice(0, 20), '도구 무작위 20문항'];
+  else if (/^x[0-3]$/.test(k)) [list, name] = [EXUNIT.filter(u => u.s === +k[1]).flatMap(u => u.q), EXSUB[k[1]][0]];
+  else if (EXUNIT.some(u => u.id === k)) [list, name] = [EXUNIT.find(u => u.id === k).q, EXUNIT.find(u => u.id === k).n];
   else if (k === 'comic') [list, name] = [CQUIZ, '만화 문제 전체'];
   else if (k === 'comic20') [list, name] = [shuffle(CQUIZ).slice(0, 20), '만화 무작위 20문항'];
   else if (/^p[1-8]$/.test(k)) [list, name] = [CQUIZ.filter(q => COMICS[q.ep - 1].part === k[1] - 1), `만화 ${k[1]}부`];
@@ -193,7 +197,7 @@ const INDEX = [
   ...NOTES.flatMap(n => [{ s: n.subject, h: `#/note/${n.id}`, k: `${n.subject} ${n.period}교시 노트`, t: n.title, x: [n.core, ...n.en.map(e => `${e[0]}(${e[1]}) ${e[2]}`)].join(' · ') },
     ...n.sections.map((s, i) => ({ s: n.subject, h: `#/note/${n.id}/s${i}`, k: `${n.subject} ${n.period}교시 노트`, t: s.t, x: [s.sub, ...s.b.map(b => flat(b[1]))].filter(Boolean).join(' · ') }))]),
   ...TERMS.map(t => ({ s: '만화', h: `#/comic/${t[5][0]}`, k: `의학용어, 만화 ${t[5][0]}화`, t: `${t[0]}(${t[1]}) = ${t[2]}`, x: t[3] ? `${t[3]} ${t[4]}` : '' })),
-  ...[...QUIZ, ...CQUIZ].map(q => { const n = src(q); return { s: n.cls, h: `#/q/${q.n}`, k: q.ep ? n.no : `${n.cls} ${q.n}번 문제`, t: q.q, x: `${q.o.join(' · ')} · ${q.e}` }; })
+  ...[...QUIZ, ...CQUIZ, ...EQUIZ].map(q => { const n = src(q); return { s: n.cls, h: `#/q/${q.n}`, k: q.ep || q.unit ? n.no : `${n.cls} ${q.n}번 문제`, t: q.q, x: `${q.o.join(' · ')} · ${q.e}` }; })
 ].map(e => ({ ...e, l: (e.t + ' ' + e.x).toLowerCase() }));
 function hl(s, ws) { const re = new RegExp(`(${ws.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi'); return s.split(re).map((p, i) => i % 2 ? `<mark>${esc(p)}</mark>` : esc(p)).join(''); }
 let lastQ = '';
@@ -220,8 +224,10 @@ function route() {
   if (same) { const el = c && document.getElementById(c); if (el) el.scrollIntoView(); else scrollTo(0, 0); return; }
   if (!/^(s\d+|en|check)$/.test(c)) scrollTo(0, 0);
   let nav = 'tool', title = '';
-  if (a === 'tool') { J.room(b, c); title = TBY[b] ? TBY[b].n : ''; }
-  else if (a === 'escape') { E.route(b); title = '방탈출: 야간 근무'; }
+  if (a === 'tools') { J.home(); title = '간호 도구 사용설명'; }
+  else if (a === 'live') { nav = 'live'; V.room(b, c); title = '생존 방'; }
+  else if (a === 'tool') { J.room(b, c); title = TBY[b] ? TBY[b].n : ''; }
+  else if (a === 'escape') { nav = 'live';  E.route(b); title = '방탈출: 야간 근무'; }
   else if (a === 'level') { J.level(); title = '내 실력 알아보기'; }
   else if (a === 'table') { nav = 'home'; title = '시간표'; home(); }
   else if (a === 'note') { nav = 'home'; note(b, c, /^(s\d+|en|check)$/.test(c) && c); title = byId[b] ? `${byId[b].subject} ${byId[b].period}교시` : ''; }
@@ -230,14 +236,14 @@ function route() {
   else if (a === 'comic') { nav = 'comic'; title = b === 'terms' ? '용어 사전' : COMICS[b - 1] ? `${+b}화. ${COMICS[b - 1].t}` : '만화'; b === 'terms' ? terms() : b ? comic(+b) : comics(); }
   else if (a === 'review') { nav = 'review'; title = '오답노트'; J.book(); }
   else if (a === 'search') { nav = 'search'; title = '검색'; search(); }
-  else J.home();
-  document.title = (title ? title + ' | ' : '') + '간호조무사 도구 사용설명·노트';
+  else { nav = 'live'; V.home(); }
+  document.title = (title ? title + ' | ' : '') + '간호조무사로 살아남기';
   document.querySelectorAll('[data-nav]').forEach(x => x.dataset.nav === nav ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
 }
 addEventListener('hashchange', route);
 addEventListener('keydown', e => {
   if (!run || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
-  if (/^[1-4]$/.test(e.key)) choose(+e.key);
+  if (/^[1-5]$/.test(e.key)) choose(+e.key);
   else if (e.key === 'ArrowRight') go();
   else if (e.key === 'ArrowLeft' && run.i) { run.i--; ask(true); }
 });

@@ -37,7 +37,7 @@ const J = (() => {
   /* ---------- 도구 방 ---------- */
   let S = null;
   const qsOf = t => TQUIZ.filter(q => q.tool === t.id);
-  const top = (t, on, extra = '') => `<div class="rtop"><a href="#/">지도</a><b>${no(t)} ${t.n}</b><span>${extra}</span></div><ol class="ph">${(S.rev ? ['복습'] : ['보기', '같이', '혼자']).map((n, i) => `<li${i === on ? ' aria-current="step"' : i < on ? ' class="ok"' : ''}>${n}</li>`).join('')}</ol>`;
+  const top = (t, on, extra = '') => `<div class="rtop"><a href="#/tools">지도</a><b>${no(t)} ${t.n}</b><span>${extra}</span></div><ol class="ph">${(S.rev ? ['복습'] : ['보기', '같이', '혼자']).map((n, i) => `<li${i === on ? ' aria-current="step"' : i < on ? ' class="ok"' : ''}>${n}</li>`).join('')}</ol>`;
   const paint = (h, f) => { main.innerHTML = `<div class="room f${S.t.f} 도구">${h}</div>`; if (f !== false) { scrollTo(0, 0); } };
   function room(id, mode) {
     const t = TBY[id]; if (!t) return home();
@@ -48,7 +48,7 @@ const J = (() => {
   }
   function card(t) {
     S = { t, seen: new Set() }; const r = rec(t.id), due = isDue(t.id);
-    paint(`<div class="rtop"><a href="#/">지도</a><b>${no(t)} ${t.n}</b><span></span></div><h1>${t.n}</h1>${fig(t)}<p class="lead">${isMaster(t.id) ? '다섯 번 복습을 마쳐 정복했어요.' : due ? '호출벨이 울렸어요. 잊기 전에 한 번 더 해요.' : `다음 복습은 ${kor(new Date(r.nx + 'T12:00'))}이에요.`}</p>
+    paint(`<div class="rtop"><a href="#/tools">지도</a><b>${no(t)} ${t.n}</b><span></span></div><h1>${t.n}</h1>${fig(t)}<p class="lead">${isMaster(t.id) ? '다섯 번 복습을 마쳐 정복했어요.' : due ? '호출벨이 울렸어요. 잊기 전에 한 번 더 해요.' : `다음 복습은 ${kor(new Date(r.nx + 'T12:00'))}이에요.`}</p>
       <div class="stack"><a class="btn ${due ? 'pri in' : ''}" href="#/tool/${t.id}/review">${due ? '복습하기' : '미리 복습하기'}</a><a class="btn" href="#/tool/${t.id}/again">사용설명 다시 보기</a></div>${sheet(t)}`); pins(t);
   }
   const sheet = t => `<section class="sheet"><h2>한 장 사용설명</h2>${t.note ? `<p class="note2">${t.note}</p>` : ''}<h3>준비물</h3><p>${t.p.join(', ')}</p><h3>순서</h3><ol>${t.s.map(s => `<li><b>${s[0]}</b> ${s[1]}</li>`).join('')}</ol><h3>꼭 지킬 것</h3><ul>${t.w.map(w => `<li><b>${w[0]}.</b> ${w[2]}</li>`).join('')}</ul><p class="src">근거: ${t.src}</p></section>`;
@@ -131,7 +131,7 @@ const J = (() => {
     save(); const z = d[t.id], nx = next(), due = TOOLS.filter(x => isDue(x.id));
     const c = COMICS[(TOOLS.indexOf(t) * 4 + 3) % COMICS.length];
     paint(`<div class="fin"><div class="big"><i>${fig(t, -1)}</i></div><h1>${was ? (isMaster(t.id) ? `${josa(t.n, '을', '를')} 정복했어요` : '복습을 마쳤어요') : `${no(t)}에 불이 켜졌어요`}</h1><p class="lead">처음에 맞힌 문제 ${S.first} / ${S.all}. ${isMaster(t.id) ? '이제 몸에 익었어요.' : `다음 복습은 ${kor(new Date(z.nx + 'T12:00'))}이에요.`}</p>
-      <div class="stack">${due.length ? `<a class="btn bell" href="#/tool/${due[0].id}">복습 호출 ${due.length}개</a>` : ''}${nx ? `<a class="btn pri in" href="#/tool/${nx.id}">다음 도구: ${nx.n}</a>` : ''}<a class="btn" href="#/">지도 보기</a></div>
+      <div class="stack">${due.length ? `<a class="btn bell" href="#/tool/${due[0].id}">복습 호출 ${due.length}개</a>` : ''}${nx ? `<a class="btn pri in" href="#/tool/${nx.id}">다음 도구: ${nx.n}</a>` : ''}<a class="btn" href="#/tools">지도 보기</a></div>
       <a class="rest" href="#/comic/${c.n}"><img src="assets/comic/t${pad(c.n)}.webp" width="400" height="267" alt=""><span><small>쉬어 가는 만화</small><b>${c.n}화. ${esc(c.t)}</b></span></a></div>`);
   }
 
@@ -140,16 +140,16 @@ const J = (() => {
     const L = { i: 0, q: FLOORS.flatMap((_, f) => { const ts = shuffle(TOOLS.filter(t => t.f === f)); return [0, 1, 2].map(k => { const t = ts[k % ts.length]; return shuffle(qsOf(t).filter(q => q.o.length > 2))[k]; }); }), ok: FLOORS.map(() => 0) };
     const draw = () => {
       const q = L.q[L.i], t = TBY[q.tool];
-      main.innerHTML = `<div class="room f${t.f} 도구"><div class="rtop"><a href="#/">지도</a><b>내 실력 알아보기</b><span>${L.i + 1} / ${L.q.length}</span></div><div class="prog"><i style="width:${100 * L.i / L.q.length}%"></i></div><h1 class="q">${esc(q.q)}</h1>${pic(q)}<div class="opts">${q.o.map((o, k) => `<button data-c="${k + 1}"><i>${k + 1}</i><span>${esc(o)}</span></button>`).join('')}<button data-c="0" class="dk"><span>모르겠어요</span></button></div></div>`; scrollTo(0, 0);
+      main.innerHTML = `<div class="room f${t.f} 도구"><div class="rtop"><a href="#/tools">지도</a><b>내 실력 알아보기</b><span>${L.i + 1} / ${L.q.length}</span></div><div class="prog"><i style="width:${100 * L.i / L.q.length}%"></i></div><h1 class="q">${esc(q.q)}</h1>${pic(q)}<div class="opts">${q.o.map((o, k) => `<button data-c="${k + 1}"><i>${k + 1}</i><span>${esc(o)}</span></button>`).join('')}<button data-c="0" class="dk"><span>모르겠어요</span></button></div></div>`; scrollTo(0, 0);
       main.querySelectorAll('.opts button').forEach(b => b.onclick = () => { const v = +b.dataset.c; if (v) record(q, v); if (v === q.a) L.ok[t.f]++; ++L.i < L.q.length ? draw() : res(); });
     };
     const res = () => { j().lv = { t: today(), ok: L.ok }; save(); show(); };
     draw();
     function show() {
       const ok = L.ok, sum = ok.reduce((a, b) => a + b), min = Math.min(...ok), weak = ok.indexOf(min), name = ['처음 만났어요', '조금 알아요', '거의 알아요', '잘 알아요'];
-      main.innerHTML = `<div class="room 도구"><div class="rtop"><a href="#/">지도</a><b>내 실력</b><span></span></div><p class="score">${sum}<span class="mute" style="font-size:.4em"> / ${L.q.length}</span></p><p class="lead">${sum >= 15 ? '실습에서 바로 도울 만큼 알고 있어요.' : sum >= 9 ? '기본은 잡혔어요. 약한 층만 채우면 돼요.' : '괜찮아요. 1층부터 차근차근 올라가요.'}</p><div class="lv">${FLOORS.map((f, i) => `<div class="f${i}"><b>${f[0]}</b><span>${name[ok[i]]}</span><i><u style="width:${100 * ok[i] / 3}%"></u></i></div>`).join('')}</div><div class="stack">${min < 3 ? `<button class="btn pri in" id="wk">약한 ${FLOORS[weak][0]}부터 배우기</button>` : ''}<button class="btn" id="fr">1층부터 차례로</button></div><p class="mute small">층마다 3문제로 본 어림값이에요.</p></div>`; scrollTo(0, 0);
-      if ($('#wk')) $('#wk').onclick = () => { j().first = weak; save(); location.hash = '#/'; };
-      $('#fr').onclick = () => { delete j().first; save(); location.hash = '#/'; };
+      main.innerHTML = `<div class="room 도구"><div class="rtop"><a href="#/tools">지도</a><b>내 실력</b><span></span></div><p class="score">${sum}<span class="mute" style="font-size:.4em"> / ${L.q.length}</span></p><p class="lead">${sum >= 15 ? '실습에서 바로 도울 만큼 알고 있어요.' : sum >= 9 ? '기본은 잡혔어요. 약한 층만 채우면 돼요.' : '괜찮아요. 1층부터 차근차근 올라가요.'}</p><div class="lv">${FLOORS.map((f, i) => `<div class="f${i}"><b>${f[0]}</b><span>${name[ok[i]]}</span><i><u style="width:${100 * ok[i] / 3}%"></u></i></div>`).join('')}</div><div class="stack">${min < 3 ? `<button class="btn pri in" id="wk">약한 ${FLOORS[weak][0]}부터 배우기</button>` : ''}<button class="btn" id="fr">1층부터 차례로</button></div><p class="mute small">층마다 3문제로 본 어림값이에요.</p></div>`; scrollTo(0, 0);
+      if ($('#wk')) $('#wk').onclick = () => { j().first = weak; save(); location.hash = '#/tools'; };
+      $('#fr').onclick = () => { delete j().first; save(); location.hash = '#/tools'; };
     }
   }
 
@@ -164,11 +164,11 @@ const J = (() => {
   function book() {
     const log = st.log || [], by = {}; log.forEach(([n, c, t]) => (by[n] ||= []).push([c, t])); Object.keys(st.ans).forEach(n => by[n] ||= [[st.ans[n], 0]]);
     const lists = { wrong: ALLQ.filter(q => st.wrong.includes(q.n)), fixed: ALLQ.filter(q => !st.wrong.includes(q.n) && by[q.n]?.some(x => x[0] !== q.a)), all: ALLQ.filter(q => by[q.n]) };
-    const last = q => by[q.n]?.at(-1)[1] || 0, src2 = lists[tab], kinds = ['도구', ...SUBJ, '만화'].filter(k => src2.some(q => src(q).cls === k)); if (!kinds.includes(cls)) cls = '';
+    const last = q => by[q.n]?.at(-1)[1] || 0, src2 = lists[tab], kinds = ['도구', ...EXSUB.map(x => x[0]), ...SUBJ, '만화'].filter(k => src2.some(q => src(q).cls === k)); if (!kinds.includes(cls)) cls = '';
     const l = src2.filter(q => !cls || src(q).cls === cls).sort((a, b) => last(b) - last(a)), show = l.slice(0, 80), memo = st.memo ||= {};
     main.innerHTML = `<div class="qz book"><h1>오답노트</h1><div class="tabs">${[['wrong', '틀린 문제'], ['fixed', '고친 문제'], ['all', '푼 문제 모두']].map(([k, n]) => `<button data-t="${k}" aria-pressed="${k === tab}">${n} ${lists[k].length}</button>`).join('')}</div>${kinds.length > 1 ? `<div class="chips">${['', ...kinds].map(k => `<button data-k="${k}" aria-pressed="${k === cls}">${k || '전체'}</button>`).join('')}</div>` : ''}
       ${l.length ? `<div class="row act">${tab === 'wrong' ? '<a class="btn pri" href="#/quiz/wrong">틀린 문제 다시 풀기</a>' : ''}${self === top_ ? '<button class="btn" id="pr">인쇄하기</button>' : ''}</div>${show.map(q => { const h = by[q.n] || [], ok = h.filter(x => x[0] === q.a).length, bad = h.filter(x => x[0] !== q.a).at(-1), m = memo[q.n] || {}; return `<div class="it" data-n="${q.n}">${pic(q)}${wrongItem(q, bad ? bad[0] : st.ans[q.n])}<p class="mute small">${h.length > 1 ? `${h.length}번 풀어 ${ok}번 맞음. ` : ''}${last(q) ? `마지막으로 푼 날 ${kor(new Date(last(q)))}` : ''}</p>${bad || tab === 'wrong' ? `<div class="chips why">${WHY.map(w => `<button data-w="${w}" aria-pressed="${m.w === w}">${w}</button>`).join('')}</div><textarea rows="1" placeholder="내 말로 한 줄 적기" aria-label="메모">${esc(m.m || '').replace(/&#10;/g, '\n')}</textarea>` : ''}<a class="again" href="#/q/${q.n}">이 문제 다시 풀기</a></div>`; }).join('')}${l.length > 80 ? `<p class="mute">최근 80문제만 보여 드려요.</p>` : ''}`
-      : `<div class="empty"><h2>${tab === 'wrong' ? '틀린 문제가 없어요' : tab === 'fixed' ? '아직 고친 문제가 없어요' : '아직 푼 문제가 없어요'}</h2><p>${tab === 'fixed' ? '틀린 문제를 다시 풀어 맞히면 이곳으로 옮겨져요.' : '문제를 풀면 자동으로 저장돼요.'}</p><a class="btn pri" href="#/">도구 배우러 가기</a></div>`}</div>`;
+      : `<div class="empty"><h2>${tab === 'wrong' ? '틀린 문제가 없어요' : tab === 'fixed' ? '아직 고친 문제가 없어요' : '아직 푼 문제가 없어요'}</h2><p>${tab === 'fixed' ? '틀린 문제를 다시 풀어 맞히면 이곳으로 옮겨져요.' : '문제를 풀면 자동으로 저장돼요.'}</p><a class="btn pri" href="#/tools">도구 배우러 가기</a></div>`}</div>`;
     main.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { tab = b.dataset.t; book(); });
     main.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { cls = b.dataset.k; book(); });
     if ($('#pr')) $('#pr').onclick = () => print();
