@@ -135,3 +135,5 @@ main{padding:24px 16px 104px}.top{height:52px;padding:0 16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.top,.toc,.seg,.end,.pn,.foot{display:none}}
+
+.nxt>a{display:block;text-align:center;text-decoration:none;color:#eef3f8;background:#1d2940;border:2px solid #ffd23f;border-radius:14px;padding:16px 8px}.nxt>a svg{width:42px;display:block;margin:0 auto 6px}.nxt>a b{display:block}.nxt>a small{color:#ffe9a8}
